@@ -1,7 +1,10 @@
 import React from 'react'
-import { Canvas } from '@react-three/fiber'
+import { Canvas,useThree } from '@react-three/fiber'
+import { use } from 'react'
 
 const Dog = () => {
+    useThree({camera,scene,gl}=>{});
+    
   return (
     <Canvas>
     <mesh>
