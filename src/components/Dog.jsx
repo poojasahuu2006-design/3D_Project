@@ -1,18 +1,24 @@
-import React from 'react'
-import { Canvas,useThree } from '@react-three/fiber'
-import { use } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
+
+const Scene = () => {
+  const { camera } = useThree()
+  console.log(camera.position)
+
+  return (
+    <mesh>
+      <meshBasicMaterial color={0x00ff00} />
+      <boxGeometry args={[1, 1, 1]} />
+    </mesh>
+  )
+}
 
 const Dog = () => {
-    useThree({camera,scene,gl}=>{});
-    
   return (
     <Canvas>
-    <mesh>
-        <meshBasicMaterial color={0x00ff00} />
-        <boxGeometry args={[1, 1, 1]} />
-    </mesh>
+      <Scene />
     </Canvas>
   )
 }
 
 export default Dog
+
