@@ -21,5 +21,7 @@ function animate( time ) {
   cube.rotation.y = time / 1000;
 
   renderer.render( scene, camera );
+  requestAnimationFrame(animate)
 
 }
+animate();
