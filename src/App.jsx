@@ -1,12 +1,11 @@
-import { useState } from 'react'
-
+import Dog from './components/Dog'
 import './App.css'
 
 function App() {
  
   return (
     <>
-     
+     <Dog/>
     </>
   )
 }
