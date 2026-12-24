@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import * as THREE from 'three'
 import './App.css'
 import Dog from './components/Dog'
+import SceneErrorBoundary from './components/SceneErrorBoundary'
 
 function App() {
 
@@ -19,26 +20,28 @@ function App() {
           <img id='kennedy' src="/kennedy.png" alt="" />
           <img id='opera' src="/opera.png" alt="" />
         </div>
-        <Canvas
-          id='canvas-elem'
-          camera={{ position: [0.11, 0.05, 0.62], fov: 50 }}
-          gl={{
-            toneMapping: THREE.ReinhardToneMapping,
-            outputColorSpace: THREE.SRGBColorSpace,
-          }}
-          style={{
-            height: "100vh",
-            width: "100vw",
-            position: "fixed",
-            top: 0,
-            left: 0,
-            zIndex: 1,
-            pointerEvents: "none",
-          }} >
-          <Suspense fallback={null}>
-            <Dog />
-          </Suspense>
-        </Canvas>
+        <SceneErrorBoundary>
+          <Canvas
+            id='canvas-elem'
+            camera={{ position: [0.11, 0.05, 0.62], fov: 50 }}
+            gl={{
+              toneMapping: THREE.ReinhardToneMapping,
+              outputColorSpace: THREE.SRGBColorSpace,
+            }}
+            style={{
+              height: "100vh",
+              width: "100vw",
+              position: "fixed",
+              top: 0,
+              left: 0,
+              zIndex: 1,
+              pointerEvents: "none",
+            }} >
+            <Suspense fallback={null}>
+              <Dog />
+            </Suspense>
+          </Canvas>
+        </SceneErrorBoundary>
         <section id='section-1' >
           <nav>
             <div className="nav-elem">

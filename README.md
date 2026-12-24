@@ -1,16 +1,37 @@
-# React + Vite
+# 3D Dog Studio Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An interactive 3D web experience built with **React**, **Vite**, **Three.js / React Three Fiber**, **Drei**, and **GSAP (ScrollTrigger)**.
 
-Currently, two official plugins are available:
+> Note: This is an educational/practice project inspired by Dogstudio. Do not use third-party brand names or assets commercially without permission.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Draco-compressed 3D dog model (`public/models/dog.drc.glb`) with idle animation (`Take 001`)
+- Custom GLSL `onBeforeCompile` matcap transition shader across 20 matcaps (`public/matcap/`)
+- Procedural glossy black-pupil eye matcap separated from body fur normals
+- Scroll-driven position & rotation timeline with GSAP `ScrollTrigger`
+- Project title hover transitions syncing fullscreen backgrounds and 3D dog matcaps
+- Production `netlify.toml` with security headers, CSP, caching, and SPA redirects
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local Development
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Lint & Production Build
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## Deploy to Netlify
+
+1. Push the repository to GitHub.
+2. Connect the repo in Netlify (settings are preconfigured via `netlify.toml`):
+   - **Build command:** `npm run build`
+   - **Publish directory:** `dist`
+3. Alternatively, run `npm run build` and drag the generated `dist/` folder into Netlify Drop.
