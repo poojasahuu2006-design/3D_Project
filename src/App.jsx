@@ -1,72 +1,34 @@
-import { Suspense, useState } from 'react'
+import { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
 import * as THREE from 'three'
 import Dog from './components/Dog'
 import './App.css'
 
 const PROJECTS = [
-  {
-    key: 'tomorrowland',
-    year: '2020 - ONGOING',
-    label: 'Tomorrowland',
-    src: '/tommorowland.png',
-  },
-  {
-    key: 'navy-pier',
-    year: '2018 - TODAY',
-    label: 'Navy Pier',
-    src: '/navy-pier.png',
-  },
-  {
-    key: 'msi-chicago',
-    year: '2015 - TODAY',
-    label: 'MSI Chicago',
-    src: '/msi-chicago.png',
-  },
-  {
-    key: 'phone',
-    year: '2016',
-    label: "This Was Louise's Phone",
-    src: '/phone.png',
-  },
-  {
-    key: 'kikk',
-    year: '2012 - TODAY',
-    label: 'KIKK Festival 2018',
-    src: '/kikk.png',
-  },
-  {
-    key: 'kennedy',
-    year: '2017',
-    label: 'The Kennedy Center',
-    src: '/kennedy.png',
-  },
-  {
-    key: 'opera',
-    year: '2016 - ONGOING',
-    label: 'Royal Opera Of Wallonia',
-    src: '/opera.png',
-  },
+  { key: 'tomorrowland', year: '2020 - ONGOING', label: 'Tomorrowland', src: '/tommorowland.png' },
+  { key: 'navy-pier', year: '2018 - TODAY', label: 'Navy Pier', src: '/navy-pier.png' },
+  { key: 'msi-chicago', year: '2015 - TODAY', label: 'MSI Chicago', src: '/msi-chicago.png' },
+  { key: 'phone', year: '2016', label: "This Was Louise's Phone", src: '/phone.png' },
+  { key: 'kikk', year: '2012 - TODAY', label: 'KIKK Festival 2018', src: '/kikk.png' },
+  { key: 'kennedy', year: '2017', label: 'The Kennedy Center', src: '/kennedy.png' },
+  { key: 'opera', year: '2016 - ONGOING', label: 'Royal Opera Of Wallonia', src: '/opera.png' },
 ]
 
 const CITIES = ['Chicago', 'Amsterdam', 'Paris']
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-
   return (
     <main>
-      {/* Background image layers for default and hover states */}
+      {/* Background image layers shown on project title hover */}
       <div className="images" aria-hidden="true">
-        <img className="bg-default" src="/background-l.png" alt="" />
         {PROJECTS.map(({ key, src }) => (
           <img key={key} id={key} src={src} alt="" />
         ))}
-        <div className="bg-hover-scrim" />
       </div>
 
-      {/* Fixed transparent 3D canvas */}
+      {/* Fixed transparent 3D canvas with default background via ::after */}
       <Canvas
+        id="canvas-elem"
         camera={{ position: [0.06, -0.03, 0.64], fov: 52 }}
         gl={{
           toneMapping: THREE.ReinhardToneMapping,
@@ -87,82 +49,70 @@ function App() {
         </Suspense>
       </Canvas>
 
-      <nav className="top-nav">
-        <a href="#section-1" className="brand">
-          <span>DOGSTUDIO</span>
-          <span>/ DEPT.</span>
-        </a>
-
-        <a href="#section-2" className="nav-reel">
-          <span className="reel-chevron" aria-hidden="true">›</span>
-          Our Showreel
-        </a>
-
-        <button
-          type="button"
-          className="menu-btn"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-label="Toggle navigation menu"
-        >
-          <span className={`menu-line ${menuOpen ? 'open-1' : ''}`} />
-          <span className={`menu-line ${menuOpen ? 'open-2' : ''}`} />
-          <span className={`menu-line ${menuOpen ? 'open-3' : ''}`} />
-        </button>
-      </nav>
-
-      <div className={`menu-overlay ${menuOpen ? 'is-open' : ''}`}>
-        <a href="#section-1" onClick={() => setMenuOpen(false)}>
-          Home
-        </a>
-        <a href="#section-2" onClick={() => setMenuOpen(false)}>
-          Featured Projects
-        </a>
-        <a href="#section-3" onClick={() => setMenuOpen(false)}>
-          About
-        </a>
-        <a href="#section-4" onClick={() => setMenuOpen(false)}>
-          Contact
-        </a>
-      </div>
-
       <section id="section-1">
-        <span className="diag-line diag-line-left" aria-hidden="true" />
-        <span className="diag-line diag-line-right" aria-hidden="true" />
+        <nav>
+          <div className="nav-elem">
+            <a href="#section-1" className="brand">
+              <span>DOGSTUDIO</span>
+              <span>/ DEPT.</span>
+            </a>
+          </div>
 
-        <div className="hero-title-wrap">
-          <h1>
-            <span>We</span>
-            <span>Make</span>
-            <span>Good</span>
-            <span>Shit</span>
-          </h1>
+          <div className="nav-elem">
+            <a href="#section-2">
+              <i>›</i>Our Showreel
+            </a>
+          </div>
+
+          <div className="nav-elem">
+            <button type="button" className="menu-btn" aria-label="Menu">
+              ≡
+            </button>
+          </div>
+        </nav>
+
+        <div className="middle">
+          <div className="left">
+            <h1>
+              We
+              <br />
+              Make
+              <br />
+              Good
+              <br />
+              Shit
+            </h1>
+          </div>
+          <div className="right" />
         </div>
+
+        <div className="bottom">
+          <div className="left" />
+          <div className="right">
+            <p>
+              Dogstudio is a multidisciplinary creative studio at the
+              intersection of art, design and technology.
+            </p>
+          </div>
+        </div>
+
+        <div className="first-line" />
+        <div className="second-line" />
       </section>
 
       {/* Triggers hover matcap and background transitions */}
       <section id="section-2">
-        <div className="section-eyebrow">
-          <span className="eyebrow-bar" aria-hidden="true" />
-          <span>Featured Projects</span>
-        </div>
-
         <div className="titles">
           {PROJECTS.map(({ key, year, label }) => (
             <div key={key} className="title" img-title={key}>
-              <div className="title-year">{year}</div>
-              <div className="title-main">
-                <h2>{label}</h2>
-                <span className="title-arrow" aria-hidden="true">↗</span>
-              </div>
+              <small>{year}</small>
+              <h1>{label}</h1>
             </div>
           ))}
         </div>
       </section>
 
       <section id="section-3">
-        <span className="diag-line diag-line-ethos" aria-hidden="true" />
-
         <div className="ethos-layout">
           <div className="ethos-spacer" />
 
@@ -283,14 +233,6 @@ function App() {
           </div>
         </div>
       </footer>
-
-      <a
-        href="#section-1"
-        className="scroll-target-dot"
-        aria-label="Scroll to top"
-      >
-        <span className="target-core" />
-      </a>
     </main>
   )
 }
