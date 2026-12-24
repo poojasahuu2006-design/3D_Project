@@ -1,14 +1,15 @@
-import { useThree } from '@react-three/fiber'
+import { Canvas,useThree } from '@react-three/fiber'
+import {OrbitControls,useGLTF} from '@react-three/drei'
 
 const Dog = () => {
-  const { camera } = useThree()
-  console.log(camera.position)
+  const model = useGLTF("/models/dog.drc.glb");
 
   return (
-    <mesh>
-      <meshBasicMaterial color={0x00FF00} />
-      <boxGeometry args={[1, 1, 1]} />
-    </mesh>
+    <>
+<primitive object={model.scene} scale={0.5} position={[0, -1, 0]} />
+   
+    </>
+    
   )
 }
 
