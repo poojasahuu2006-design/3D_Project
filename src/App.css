@@ -38,7 +38,6 @@ main {
   min-height: 100vh;
 }
 
-/* ---------- Fullscreen layered backgrounds ---------- */
 .images {
   position: fixed;
   inset: 0;
@@ -66,14 +65,14 @@ main {
   will-change: opacity, transform;
 }
 
-/* Transparent aurora glow PNG stays vivid over deep midnight slate */
+/* Blend transparent aurora glow over dark backdrop */
 .images img.bg-default {
   opacity: 0.55;
   transform: scale(1);
   mix-blend-mode: screen;
 }
 
-/* Only gently dims bright hover project images so text stays legible */
+/* Dim bright project images on hover for text contrast */
 .bg-hover-scrim {
   position: absolute;
   inset: 0;
@@ -87,7 +86,6 @@ main:has(.title:hover) .bg-hover-scrim {
   opacity: 1;
 }
 
-/* ---------- Fixed top navigation ---------- */
 .top-nav {
   position: fixed;
   top: 0;
@@ -176,7 +174,6 @@ main:has(.title:hover) .bg-hover-scrim {
   transform: translateY(-7.25px) rotate(-45deg);
 }
 
-/* ---------- Overlay Menu ---------- */
 .menu-overlay {
   position: fixed;
   inset: 0;
@@ -211,7 +208,6 @@ main:has(.title:hover) .bg-hover-scrim {
   transform: translateX(6px);
 }
 
-/* ---------- Shared section & eyebrow ---------- */
 section,
 footer {
   position: relative;
@@ -243,7 +239,6 @@ footer {
   color: var(--accent);
 }
 
-/* ---------- Section 1: Pure Dogstudio Hero ---------- */
 #section-1 {
   height: 100vh;
   min-height: 640px;
@@ -254,7 +249,6 @@ footer {
   justify-content: center;
 }
 
-/* Giant 4-line stacked headline overlapping left-center of the dog */
 .hero-title-wrap {
   position: relative;
   z-index: 3;
@@ -276,7 +270,6 @@ footer {
   user-select: none;
 }
 
-/* Iconic thin diagonal crimson lines */
 .diag-line {
   position: absolute;
   height: 1px;
@@ -301,7 +294,6 @@ footer {
   transform-origin: center;
 }
 
-/* Fixed bottom-right circular target dot across entire page */
 .scroll-target-dot {
   position: fixed;
   right: 2.6rem;
@@ -329,7 +321,6 @@ footer {
   background-color: #ffffff;
 }
 
-/* ---------- Section 2: Featured Projects ---------- */
 #section-2 {
   min-height: 115vh;
   display: flex;
@@ -412,7 +403,7 @@ footer {
   transform: translate(0, 0);
 }
 
-/* Hover par matching fullscreen background image crossfade */
+/* Crossfade matching background image on title hover */
 main:has(.title[img-title='tomorrowland']:hover) .images #tomorrowland,
 main:has(.title[img-title='navy-pier']:hover) .images #navy-pier,
 main:has(.title[img-title='msi-chicago']:hover) .images #msi-chicago,
@@ -424,7 +415,6 @@ main:has(.title[img-title='opera']:hover) .images #opera {
   transform: scale(1);
 }
 
-/* ---------- Section 3: Studio Ethos ---------- */
 #section-3 {
   min-height: 95vh;
   display: flex;
@@ -510,7 +500,6 @@ main:has(.title[img-title='opera']:hover) .images #opera {
   transform: scaleX(0.65);
 }
 
-/* ---------- Section 4: Footer ---------- */
 #section-4 {
   background-color: #101117;
   padding-top: 3rem;
@@ -649,7 +638,6 @@ main:has(.title[img-title='opera']:hover) .images #opera {
   color: var(--accent);
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .top-nav {
     padding: 1.5rem 1.8rem;

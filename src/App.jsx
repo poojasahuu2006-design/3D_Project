@@ -56,7 +56,7 @@ function App() {
 
   return (
     <main>
-      {/* Fullscreen layered backgrounds (deep midnight slate + transparent aurora glow) */}
+      {/* Background image layers for default and hover states */}
       <div className="images" aria-hidden="true">
         <img className="bg-default" src="/background-l.png" alt="" />
         {PROJECTS.map(({ key, src }) => (
@@ -65,7 +65,7 @@ function App() {
         <div className="bg-hover-scrim" />
       </div>
 
-      {/* Fixed transparent 3D WebGL stage */}
+      {/* Fixed transparent 3D canvas */}
       <Canvas
         camera={{ position: [0.06, -0.03, 0.64], fov: 52 }}
         gl={{
@@ -87,7 +87,6 @@ function App() {
         </Suspense>
       </Canvas>
 
-      {/* Fixed minimal navigation bar */}
       <nav className="top-nav">
         <a href="#section-1" className="brand">
           <span>DOGSTUDIO</span>
@@ -112,7 +111,6 @@ function App() {
         </button>
       </nav>
 
-      {/* Overlay Menu */}
       <div className={`menu-overlay ${menuOpen ? 'is-open' : ''}`}>
         <a href="#section-1" onClick={() => setMenuOpen(false)}>
           Home
@@ -128,7 +126,6 @@ function App() {
         </a>
       </div>
 
-      {/* Section 1: Pure dramatic Dogstudio hero */}
       <section id="section-1">
         <span className="diag-line diag-line-left" aria-hidden="true" />
         <span className="diag-line diag-line-right" aria-hidden="true" />
@@ -143,7 +140,7 @@ function App() {
         </div>
       </section>
 
-      {/* Section 2: Featured Projects (drives hover matcap + background transitions) */}
+      {/* Triggers hover matcap and background transitions */}
       <section id="section-2">
         <div className="section-eyebrow">
           <span className="eyebrow-bar" aria-hidden="true" />
@@ -163,7 +160,6 @@ function App() {
         </div>
       </section>
 
-      {/* Section 3: Studio Ethos */}
       <section id="section-3">
         <span className="diag-line diag-line-ethos" aria-hidden="true" />
 
@@ -208,7 +204,6 @@ function App() {
         </div>
       </section>
 
-      {/* Section 4: Footer */}
       <footer id="section-4">
         <div className="footer-stamp">
           <span>We</span>

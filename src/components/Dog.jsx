@@ -12,16 +12,16 @@ const MATCAP_PATHS = Array.from(
   (_, index) => `/matcap/mat-${index + 1}.png`,
 )
 
-// Default aur hover matcap numbers (mat-1.png .. mat-20.png)
-const DEFAULT_MATCAP = 2 // mat-2.png
+// Maps default and hovered project titles to matcap indices (1-20)
+const DEFAULT_MATCAP = 2
 const TITLE_MATCAPS = {
-  tomorrowland: 19, // mat-19.png
-  'navy-pier': 8, // mat-8.png
-  'msi-chicago': 9, // mat-9.png
-  phone: 12, // mat-12.png
-  kikk: 10, // mat-10.png
-  kennedy: 8, // mat-8.png
-  opera: 13, // mat-13.png
+  tomorrowland: 19,
+  'navy-pier': 8,
+  'msi-chicago': 9,
+  phone: 12,
+  kikk: 10,
+  kennedy: 8,
+  opera: 13,
 }
 
 const Dog = () => {
@@ -35,7 +35,7 @@ const Dog = () => {
   ])
   const matcapRaws = useTexture(MATCAP_PATHS)
 
-  // Animation play ("Take 001")
+  // Play model idle animation
   useEffect(() => {
     const take = actions['Take 001']
     if (!take) return
@@ -45,7 +45,7 @@ const Dog = () => {
     }
   }, [actions])
 
-  // Dog + Branch materials, matcap transition shader, aur hover listeners
+  // Apply materials, matcap transition shader, and title hover listeners
   useEffect(() => {
     const normalMap = normalMapRaw.clone()
     normalMap.flipY = false
@@ -66,8 +66,8 @@ const Dog = () => {
     })
 
     const uniforms = {
-      uMatcap1: { value: matcaps[18] }, // mat-19.png
-      uMatcap2: { value: matcaps[DEFAULT_MATCAP - 1] }, // mat-2.png
+      uMatcap1: { value: matcaps[18] },
+      uMatcap2: { value: matcaps[DEFAULT_MATCAP - 1] },
       uProgress: { value: 1.0 },
     }
 
@@ -81,7 +81,7 @@ const Dog = () => {
       map: branchMap,
     })
 
-    // Smooth glossy obsidian-teal eye matcap (fur normal map ke bina)
+    // Procedural glossy eye matcap with black center pupil
     const eyeCanvas = document.createElement('canvas')
     eyeCanvas.width = 256
     eyeCanvas.height = 256
@@ -90,7 +90,6 @@ const Dog = () => {
     ctx.fillStyle = '#000000'
     ctx.fillRect(0, 0, 256, 256)
 
-    // Lower cyan-teal iris crescent around the outer lower edge
     const tealGlow = ctx.createRadialGradient(128, 186, 10, 128, 174, 88)
     tealGlow.addColorStop(0, 'rgba(32, 146, 162, 0.9)')
     tealGlow.addColorStop(0.45, 'rgba(12, 74, 88, 0.6)')
@@ -99,7 +98,6 @@ const Dog = () => {
     ctx.fillStyle = tealGlow
     ctx.fillRect(0, 0, 256, 256)
 
-    // Deep jet-black center pupil (middle of the eye)
     const pupil = ctx.createRadialGradient(128, 128, 30, 128, 128, 62)
     pupil.addColorStop(0, 'rgba(0, 0, 0, 1)')
     pupil.addColorStop(0.72, 'rgba(0, 0, 0, 0.98)')
@@ -107,7 +105,6 @@ const Dog = () => {
     ctx.fillStyle = pupil
     ctx.fillRect(0, 0, 256, 256)
 
-    // Subtle dark upper lid falloff
     const lidShade = ctx.createLinearGradient(0, 0, 0, 118)
     lidShade.addColorStop(0, 'rgba(0, 0, 0, 0.99)')
     lidShade.addColorStop(0.7, 'rgba(0, 0, 0, 0.6)')
@@ -115,7 +112,6 @@ const Dog = () => {
     ctx.fillStyle = lidShade
     ctx.fillRect(0, 0, 256, 128)
 
-    // Tiny glossy wet cornea catchlight
     const catchlight = ctx.createRadialGradient(152, 92, 1, 152, 92, 14)
     catchlight.addColorStop(0, 'rgba(185, 234, 245, 0.34)')
     catchlight.addColorStop(1, 'rgba(185, 234, 245, 0)')
@@ -222,7 +218,7 @@ const Dog = () => {
     }
   }, [model, normalMapRaw, branchMapRaw, branchNormalMapRaw, matcapRaws])
 
-  // Scroll animation (#section-1 se #section-3 tak)
+  // Animate dog position and rotation on scroll
   useGSAP(() => {
     const section1 = document.querySelector('#section-1')
     const section3 = document.querySelector('#section-3')
@@ -234,7 +230,7 @@ const Dog = () => {
         endTrigger: '#section-3',
         start: 'top top',
         end: 'bottom bottom',
-        markers: false, // debug ke liye true kar sakti ho
+        markers: false,
         scrub: true,
       },
     })
