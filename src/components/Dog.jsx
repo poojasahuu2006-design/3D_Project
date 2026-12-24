@@ -1,11 +1,16 @@
 import { useThree } from '@react-three/fiber'
-import { OrbitControls, useGLTF } from '@react-three/drei'
+import { OrbitControls, useGLTF,useTexture } from '@react-three/drei'
 
 const Dog = () => {
   const model = useGLTF('/models/dog.drc.glb')
   const { camera } = useThree()
   console.log(camera.position)
   camera.position.z=0.55;
+
+  const texture = useTexture({
+    normalMap: "/dog_normals.jpg",
+  })
+
   
   return (
     <>
