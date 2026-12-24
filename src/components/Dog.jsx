@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import * as THREE from 'three'
-import { OrbitControls, useAnimations, useGLTF, useTexture } from '@react-three/drei'
+import { useAnimations, useGLTF, useTexture } from '@react-three/drei'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -29,20 +29,11 @@ const Dog = () => {
   const { actions } = useAnimations(model.animations, model.scene)
 
   const [normalMapRaw] = useTexture(['/models/dog_normals.jpg'])
+  const [branchMapRaw, branchNormalMapRaw] = useTexture([
+    '/branches_diffuse.jpeg',
+    '/branches_normals.jpeg',
+  ])
   const matcapRaws = useTexture(MATCAP_PATHS)
-
-  // TODO: branches_diffuse.jpeg aur branches_normals.jpeg public/models/ mein add karne ke baad
-  // yahan se uncomment karke branchMaterial mein use kar sakti ho:
-  // const [branchMapRaw, branchNormalMapRaw] = useTexture([
-  //   '/models/branches_diffuse.jpeg',
-  //   '/models/branches_normals.jpeg',
-  // ])
-
-  const uniformsRef = useRef({
-    uMatcap1: { value: null },
-    uMatcap2: { value: null },
-    uProgress: { value: 1.0 },
-  })
 
   // Animation play ("Take 001")
   useEffect(() => {
@@ -54,11 +45,18 @@ const Dog = () => {
     }
   }, [actions])
 
-  // Matcap material + shader transition + hover listeners
+  // Dog + Branch materials, matcap transition shader, aur hover listeners
   useEffect(() => {
     const normalMap = normalMapRaw.clone()
     normalMap.flipY = false
     normalMap.needsUpdate = true
+
+    const branchMap = branchMapRaw.clone()
+    branchMap.colorSpace = THREE.SRGBColorSpace
+    branchMap.needsUpdate = true
+
+    const branchNormalMap = branchNormalMapRaw.clone()
+    branchNormalMap.needsUpdate = true
 
     const matcaps = matcapRaws.map((tex) => {
       const cloned = tex.clone()
@@ -72,11 +70,15 @@ const Dog = () => {
       uMatcap2: { value: matcaps[DEFAULT_MATCAP - 1] }, // mat-2.png
       uProgress: { value: 1.0 },
     }
-    uniformsRef.current = uniforms
 
     const dogMaterial = new THREE.MeshMatcapMaterial({
       normalMap,
       matcap: matcaps[DEFAULT_MATCAP - 1],
+    })
+
+    const branchMaterial = new THREE.MeshMatcapMaterial({
+      normalMap: branchNormalMap,
+      map: branchMap,
     })
 
     dogMaterial.onBeforeCompile = (shader) => {
@@ -114,10 +116,12 @@ const Dog = () => {
     }
 
     model.scene.traverse((child) => {
-      if (child.isMesh && child.name.includes('DOG')) {
+      if (!child.isMesh) return
+      if (child.name.includes('DOG')) {
         child.material = dogMaterial
+      } else {
+        child.material = branchMaterial
       }
-      // Branches ke liye branch textures add karne ke baad yahan else branch lagana
     })
 
     const transitionToMatcap = (matcapNumber) => {
@@ -157,12 +161,15 @@ const Dog = () => {
       gsap.killTweensOf(uniforms.uProgress)
       cleanups.forEach((cleanup) => cleanup())
       dogMaterial.dispose()
+      branchMaterial.dispose()
       normalMap.dispose()
+      branchMap.dispose()
+      branchNormalMap.dispose()
       matcaps.forEach((tex) => tex.dispose())
     }
-  }, [model, normalMapRaw, matcapRaws])
+  }, [model, normalMapRaw, branchMapRaw, branchNormalMapRaw, matcapRaws])
 
-  // Scroll animation (jab App.jsx mein #section-1 aur #section-3 add ho jayenge tab automatic chalega)
+  // Scroll animation (#section-1 se #section-3 tak)
   useGSAP(() => {
     const section1 = document.querySelector('#section-1')
     const section3 = document.querySelector('#section-3')
@@ -174,7 +181,7 @@ const Dog = () => {
         endTrigger: '#section-3',
         start: 'top top',
         end: 'bottom bottom',
-        markers: true,
+        markers: false, // debug ke liye true kar sakti ho
         scrub: true,
       },
     })
@@ -213,8 +220,6 @@ const Dog = () => {
         rotation={[0, Math.PI / 3.9, 0]}
       />
       <directionalLight position={[0, 5, 5]} color={0xFFFFFF} intensity={10} />
-      {/* Scroll sections banne ke baad OrbitControls hata sakti ho */}
-      <OrbitControls />
     </>
   )
 }
