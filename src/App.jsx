@@ -29,7 +29,7 @@ function App() {
       {/* Fixed transparent 3D canvas with default background via ::after */}
       <Canvas
         id="canvas-elem"
-        camera={{ position: [0.06, -0.03, 0.64], fov: 52 }}
+        camera={{ position: [0.02, -0.04, 0.56], fov: 66 }}
         gl={{
           toneMapping: THREE.ReinhardToneMapping,
           outputColorSpace: THREE.SRGBColorSpace,
@@ -89,10 +89,23 @@ function App() {
         <div className="bottom">
           <div className="left" />
           <div className="right">
-            <p>
-              Dogstudio is a multidisciplinary creative studio at the
-              intersection of art, design and technology.
+            <p className="lead">
+              Dogstudio is a multidisciplinary
+              <br />
+              creative studio at the intersection
+              <br />
+              of art, design and technology.
             </p>
+            <p className="sub">
+              Our goal is to deliver amazing experiences that make people talk,
+              and build strategic value for brands, tech, entertainment, arts
+              &amp; culture.
+            </p>
+            <div className="social-row">
+              <span>Facebook</span> / <span>Instagram</span> /{' '}
+              <span>Dribbble</span> / <span>Twitter</span> /{' '}
+              <span>Newsletter</span>
+            </div>
           </div>
         </div>
 
@@ -113,6 +126,7 @@ function App() {
       </section>
 
       <section id="section-3">
+        <span className="diag-line-ethos" aria-hidden="true" />
         <div className="ethos-layout">
           <div className="ethos-spacer" />
 
@@ -233,6 +247,10 @@ function App() {
           </div>
         </div>
       </footer>
+
+      <a href="#section-1" className="scroll-target-dot" aria-label="Scroll to top">
+        <span className="target-core" />
+      </a>
     </main>
   )
 }
