@@ -90,33 +90,33 @@ const Dog = () => {
     ctx.fillStyle = '#000000'
     ctx.fillRect(0, 0, 256, 256)
 
-    const tealGlow = ctx.createRadialGradient(128, 174, 12, 128, 166, 98)
-    tealGlow.addColorStop(0, 'rgba(42, 172, 186, 0.98)')
-    tealGlow.addColorStop(0.45, 'rgba(16, 96, 112, 0.72)')
-    tealGlow.addColorStop(0.82, 'rgba(4, 24, 32, 0.28)')
+    const tealGlow = ctx.createRadialGradient(128, 202, 8, 128, 192, 82)
+    tealGlow.addColorStop(0, 'rgba(30, 138, 152, 0.68)')
+    tealGlow.addColorStop(0.45, 'rgba(10, 62, 74, 0.42)')
+    tealGlow.addColorStop(0.8, 'rgba(2, 14, 18, 0.14)')
     tealGlow.addColorStop(1, 'rgba(0, 0, 0, 0)')
     ctx.fillStyle = tealGlow
     ctx.fillRect(0, 0, 256, 256)
 
-    const pupil = ctx.createRadialGradient(128, 122, 24, 128, 122, 50)
+    const pupil = ctx.createRadialGradient(128, 126, 44, 128, 126, 72)
     pupil.addColorStop(0, 'rgba(0, 0, 0, 1)')
-    pupil.addColorStop(0.72, 'rgba(0, 0, 0, 0.98)')
+    pupil.addColorStop(0.76, 'rgba(0, 0, 0, 0.99)')
     pupil.addColorStop(1, 'rgba(0, 0, 0, 0)')
     ctx.fillStyle = pupil
     ctx.fillRect(0, 0, 256, 256)
 
-    const lidShade = ctx.createLinearGradient(0, 0, 0, 118)
-    lidShade.addColorStop(0, 'rgba(0, 0, 0, 0.99)')
-    lidShade.addColorStop(0.7, 'rgba(0, 0, 0, 0.6)')
+    const lidShade = ctx.createLinearGradient(0, 0, 0, 122)
+    lidShade.addColorStop(0, 'rgba(0, 0, 0, 1)')
+    lidShade.addColorStop(0.72, 'rgba(0, 0, 0, 0.65)')
     lidShade.addColorStop(1, 'rgba(0, 0, 0, 0)')
     ctx.fillStyle = lidShade
     ctx.fillRect(0, 0, 256, 128)
 
-    const catchlight = ctx.createRadialGradient(152, 92, 1, 152, 92, 14)
-    catchlight.addColorStop(0, 'rgba(185, 234, 245, 0.34)')
-    catchlight.addColorStop(1, 'rgba(185, 234, 245, 0)')
+    const catchlight = ctx.createRadialGradient(150, 94, 1, 150, 94, 10)
+    catchlight.addColorStop(0, 'rgba(175, 226, 238, 0.24)')
+    catchlight.addColorStop(1, 'rgba(175, 226, 238, 0)')
     ctx.fillStyle = catchlight
-    ctx.fillRect(132, 72, 40, 40)
+    ctx.fillRect(136, 80, 28, 28)
 
     const eyeMatcap = new THREE.CanvasTexture(eyeCanvas)
     eyeMatcap.colorSpace = THREE.SRGBColorSpace
