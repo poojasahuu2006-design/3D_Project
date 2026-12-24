@@ -10,29 +10,38 @@ const Dog = () => {
 
   console.log(camera.position)
 
-  const texture = useTexture({
+  const textures = useTexture({
     normalMap: '/models/dog_normals.jpg',
+    sampleMatCap: '/matcap/mat-1.png', // mat-1.png..mat-20.png ya sample.png yahan change karo
   })
 
   useEffect(() => {
-    const materials = []
+    const normalMap = textures.normalMap.clone()
+    normalMap.flipY = false
+    normalMap.needsUpdate = true
+
+    const matcap = textures.sampleMatCap.clone()
+    matcap.colorSpace = THREE.SRGBColorSpace
+    matcap.needsUpdate = true
+
+    const dogMaterial = new THREE.MeshMatcapMaterial({
+      normalMap,
+      matcap,
+      // color: 0xFF0000, // uncomment karo agar red tint chahiye
+    })
 
     model.scene.traverse((child) => {
       if (child.isMesh && child.name.includes('DOG')) {
-        const dogMaterial = new THREE.MeshStandardMaterial({
-          normalMap: texture.normalMap,
-          color: 0xFF0000,
-        })
-
-        materials.push(dogMaterial)
         child.material = dogMaterial
       }
     })
 
     return () => {
-      materials.forEach((material) => material.dispose())
+      dogMaterial.dispose()
+      normalMap.dispose()
+      matcap.dispose()
     }
-  }, [model, texture])
+  }, [model, textures])
 
   return (
     <>
