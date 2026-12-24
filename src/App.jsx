@@ -1,15 +1,16 @@
+import { Suspense } from 'react'
+import { Canvas } from '@react-three/fiber'
 import Dog from './components/Dog'
-import { Canvas } from '@react-three/fiber';
 import './App.css'
 
 function App() {
- 
   return (
     <>
-    <Canvas>
-       <Dog/>
-    </Canvas>
-    
+      <Canvas>
+        <Suspense fallback={null}>
+          <Dog />
+        </Suspense>
+      </Canvas>
     </>
   )
 }
