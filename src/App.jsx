@@ -123,8 +123,135 @@ function App() {
 
 
         </section>
-        <section id='section-3' ></section>
-        <a href='#section-2' className='target-dot' aria-label='Scroll to projects'>
+        <section id='section-3'>
+          <div className="diag-line-ethos" aria-hidden="true" />
+
+          <div className="ethos-layout">
+            <div className="ethos-spacer" />
+
+            <div className="ethos-content">
+              <div className="section-eyebrow">
+                <span className="eyebrow-bar" aria-hidden="true" />
+                <span>This is how we do it</span>
+              </div>
+
+              <h2>
+                We&apos;re crafting emotional experiences aimed at improving
+                results<span className="accent">.</span>
+              </h2>
+
+              <div className="ethos-columns">
+                <div className="ethos-col">
+                  <p>
+                    Dogstudio is a design &amp; technology firm working globally
+                    from offices based in Belgium and Chicago. Our strong focus
+                    on producing high quality &amp; emotional brandings, digital
+                    products and experiences became a signature.
+                  </p>
+                  <a href="#section-4" className="discover-link">
+                    <span>Discover our values</span>
+                    <span className="discover-underline" aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div className="ethos-col">
+                  <p>
+                    We&apos;re passionate about moving people and solving
+                    problems for the like-minded. Think of us as a creative
+                    partner obsessed with craft, motion, storytelling and
+                    interactive 3D experiences across brands, arts &amp;
+                    culture.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer id='section-4'>
+          <div className="footer-stamp">
+            <span>We</span>
+            <span>Make</span>
+            <span>Good</span>
+            <span>Shit</span>
+          </div>
+
+          <div className="footer-row">
+            <div className="footer-cities">
+              <span className="city-item">
+                Chicago<span className="city-dot" aria-hidden="true" />
+              </span>
+              <span className="city-item">
+                Amsterdam<span className="city-dot" aria-hidden="true" />
+              </span>
+              <span className="city-item">
+                Paris<span className="city-dot" aria-hidden="true" />
+              </span>
+            </div>
+
+            <div className="footer-socials">
+              <a href="#section-1">Fb</a>
+              <span>/</span>
+              <a href="#section-1">Ins</a>
+              <span>/</span>
+              <a href="#section-1">Dri</a>
+              <span>/</span>
+              <a href="#section-1">Tw</a>
+            </div>
+          </div>
+
+          <div className="footer-bottom">
+            <div className="footer-contact">
+              <span>We&apos;d love to hear from you</span>
+              <span className="footer-dash" aria-hidden="true" />
+              <a href="#section-1" className="footer-email">
+                hello@yourstudio.com
+              </a>
+            </div>
+
+            <div className="footer-meta">
+              <a href="#section-1">Privacy Policy</a>
+              <span className="footer-dash" aria-hidden="true" />
+              <span className="footer-lang">
+                <span className="lang-label">Language:</span>
+                <svg
+                  className="lang-flag"
+                  width="14"
+                  height="10"
+                  viewBox="0 0 14 10"
+                  aria-hidden="true"
+                >
+                  <rect width="14" height="10" fill="#ffffff" />
+                  <rect width="14" height="1.1" y="0" fill="#b22234" />
+                  <rect width="14" height="1.1" y="2.2" fill="#b22234" />
+                  <rect width="14" height="1.1" y="4.4" fill="#b22234" />
+                  <rect width="14" height="1.1" y="6.6" fill="#b22234" />
+                  <rect width="14" height="1.2" y="8.8" fill="#b22234" />
+                  <rect width="6.2" height="5.5" fill="#3c3b6e" />
+                </svg>
+                <span>English</span>
+                <svg
+                  className="lang-chevron"
+                  width="9"
+                  height="6"
+                  viewBox="0 0 9 6"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 1L4.5 4.5L8 1"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </footer>
+
+        <a href='#section-1' className='target-dot' aria-label='Scroll to top'>
           <span />
         </a>
       </main>
