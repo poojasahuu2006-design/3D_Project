@@ -90,15 +90,15 @@ const Dog = () => {
     ctx.fillStyle = '#000000'
     ctx.fillRect(0, 0, 256, 256)
 
-    const tealGlow = ctx.createRadialGradient(128, 186, 10, 128, 174, 88)
-    tealGlow.addColorStop(0, 'rgba(32, 146, 162, 0.9)')
-    tealGlow.addColorStop(0.45, 'rgba(12, 74, 88, 0.6)')
-    tealGlow.addColorStop(0.8, 'rgba(3, 18, 24, 0.2)')
+    const tealGlow = ctx.createRadialGradient(128, 174, 12, 128, 166, 98)
+    tealGlow.addColorStop(0, 'rgba(42, 172, 186, 0.98)')
+    tealGlow.addColorStop(0.45, 'rgba(16, 96, 112, 0.72)')
+    tealGlow.addColorStop(0.82, 'rgba(4, 24, 32, 0.28)')
     tealGlow.addColorStop(1, 'rgba(0, 0, 0, 0)')
     ctx.fillStyle = tealGlow
     ctx.fillRect(0, 0, 256, 256)
 
-    const pupil = ctx.createRadialGradient(128, 128, 30, 128, 128, 62)
+    const pupil = ctx.createRadialGradient(128, 122, 24, 128, 122, 50)
     pupil.addColorStop(0, 'rgba(0, 0, 0, 1)')
     pupil.addColorStop(0.72, 'rgba(0, 0, 0, 0.98)')
     pupil.addColorStop(1, 'rgba(0, 0, 0, 0)')

@@ -40,7 +40,7 @@ section {
   background-image: url(/background-l.png);
   background-repeat: no-repeat;
   background-size: cover;
-  opacity: 0.62;
+  opacity: 0.55;
   mix-blend-mode: screen;
   transition: all 0.3s linear;
 }
@@ -60,23 +60,31 @@ section {
     position: relative;
     z-index: 3;
 
+    .nav-elem:first-child svg {
+      max-width: 5.2rem;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .nav-elem:nth-child(2) {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
       font-size: 0.78rem;
       font-weight: 500;
 
       i {
         color: #e53935;
-        margin-right: 0.35rem;
+        display: flex;
+        align-items: center;
       }
     }
 
-    svg {
-      max-width: 5.2rem;
-      width: 100%;
-      height: auto;
+    .nav-elem:nth-child(3) svg {
       display: block;
     }
   }
@@ -96,8 +104,8 @@ section {
     .left {
       display: flex;
       justify-content: flex-end;
-      padding-top: 8vh;
-      padding-right: 1rem;
+      padding-top: 2vh;
+      padding-right: 0.2rem;
     }
 
     h1 {

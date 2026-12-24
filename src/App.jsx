@@ -21,7 +21,7 @@ function App() {
         </div>
         <Canvas
           id='canvas-elem'
-          camera={{ position: [0.05, -0.02, 0.54], fov: 50 }}
+          camera={{ position: [0.11, 0.05, 0.62], fov: 50 }}
           gl={{
             toneMapping: THREE.ReinhardToneMapping,
             outputColorSpace: THREE.SRGBColorSpace,
@@ -62,11 +62,11 @@ function App() {
             </div>
             <div className="nav-elem">
               <i aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle' }}>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
-              </i>{' '}
-              Our Show reel
+              </i>
+              <span>Our Showreel</span>
             </div>
             <div className="nav-elem">
               <i aria-hidden="true">
