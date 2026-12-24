@@ -222,7 +222,7 @@ function App() {
             {CITIES.map((city) => (
               <span key={city} className="city-item">
                 {city}
-                <span className="accent">.</span>
+                <span className="city-dot" aria-hidden="true" />
               </span>
             ))}
           </div>
@@ -250,7 +250,41 @@ function App() {
           <div className="footer-meta">
             <a href="#section-1">Privacy Policy</a>
             <span className="footer-dash" aria-hidden="true" />
-            <span className="footer-lang">Language: English ⌄</span>
+            <span className="footer-lang">
+              <span className="lang-label">Language:</span>
+              <svg
+                className="lang-flag"
+                width="14"
+                height="10"
+                viewBox="0 0 14 10"
+                aria-hidden="true"
+              >
+                <rect width="14" height="10" fill="#ffffff" />
+                <rect width="14" height="1.1" y="0" fill="#b22234" />
+                <rect width="14" height="1.1" y="2.2" fill="#b22234" />
+                <rect width="14" height="1.1" y="4.4" fill="#b22234" />
+                <rect width="14" height="1.1" y="6.6" fill="#b22234" />
+                <rect width="14" height="1.2" y="8.8" fill="#b22234" />
+                <rect width="6.2" height="5.5" fill="#3c3b6e" />
+              </svg>
+              <span>English</span>
+              <svg
+                className="lang-chevron"
+                width="9"
+                height="6"
+                viewBox="0 0 9 6"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M1 1L4.5 4.5L8 1"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
           </div>
         </div>
       </footer>
