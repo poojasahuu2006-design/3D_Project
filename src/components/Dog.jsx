@@ -81,6 +81,55 @@ const Dog = () => {
       map: branchMap,
     })
 
+    // Smooth glossy obsidian-teal eye matcap (fur normal map ke bina)
+    const eyeCanvas = document.createElement('canvas')
+    eyeCanvas.width = 256
+    eyeCanvas.height = 256
+    const ctx = eyeCanvas.getContext('2d')
+
+    ctx.fillStyle = '#000000'
+    ctx.fillRect(0, 0, 256, 256)
+
+    // Lower cyan-teal iris crescent around the outer lower edge
+    const tealGlow = ctx.createRadialGradient(128, 186, 10, 128, 174, 88)
+    tealGlow.addColorStop(0, 'rgba(32, 146, 162, 0.9)')
+    tealGlow.addColorStop(0.45, 'rgba(12, 74, 88, 0.6)')
+    tealGlow.addColorStop(0.8, 'rgba(3, 18, 24, 0.2)')
+    tealGlow.addColorStop(1, 'rgba(0, 0, 0, 0)')
+    ctx.fillStyle = tealGlow
+    ctx.fillRect(0, 0, 256, 256)
+
+    // Deep jet-black center pupil (middle of the eye)
+    const pupil = ctx.createRadialGradient(128, 128, 30, 128, 128, 62)
+    pupil.addColorStop(0, 'rgba(0, 0, 0, 1)')
+    pupil.addColorStop(0.72, 'rgba(0, 0, 0, 0.98)')
+    pupil.addColorStop(1, 'rgba(0, 0, 0, 0)')
+    ctx.fillStyle = pupil
+    ctx.fillRect(0, 0, 256, 256)
+
+    // Subtle dark upper lid falloff
+    const lidShade = ctx.createLinearGradient(0, 0, 0, 118)
+    lidShade.addColorStop(0, 'rgba(0, 0, 0, 0.99)')
+    lidShade.addColorStop(0.7, 'rgba(0, 0, 0, 0.6)')
+    lidShade.addColorStop(1, 'rgba(0, 0, 0, 0)')
+    ctx.fillStyle = lidShade
+    ctx.fillRect(0, 0, 256, 128)
+
+    // Tiny glossy wet cornea catchlight
+    const catchlight = ctx.createRadialGradient(152, 92, 1, 152, 92, 14)
+    catchlight.addColorStop(0, 'rgba(185, 234, 245, 0.34)')
+    catchlight.addColorStop(1, 'rgba(185, 234, 245, 0)')
+    ctx.fillStyle = catchlight
+    ctx.fillRect(132, 72, 40, 40)
+
+    const eyeMatcap = new THREE.CanvasTexture(eyeCanvas)
+    eyeMatcap.colorSpace = THREE.SRGBColorSpace
+    eyeMatcap.needsUpdate = true
+
+    const eyeMaterial = new THREE.MeshMatcapMaterial({
+      matcap: eyeMatcap,
+    })
+
     dogMaterial.onBeforeCompile = (shader) => {
       shader.uniforms.uMatcapTexture1 = uniforms.uMatcap1
       shader.uniforms.uMatcapTexture2 = uniforms.uMatcap2
@@ -117,7 +166,9 @@ const Dog = () => {
 
     model.scene.traverse((child) => {
       if (!child.isMesh) return
-      if (child.name.includes('DOG')) {
+      if (child.name.includes('Reye') || child.name.includes('Leye')) {
+        child.material = eyeMaterial
+      } else if (child.name.includes('DOG')) {
         child.material = dogMaterial
       } else {
         child.material = branchMaterial
@@ -162,6 +213,8 @@ const Dog = () => {
       cleanups.forEach((cleanup) => cleanup())
       dogMaterial.dispose()
       branchMaterial.dispose()
+      eyeMaterial.dispose()
+      eyeMatcap.dispose()
       normalMap.dispose()
       branchMap.dispose()
       branchNormalMap.dispose()
