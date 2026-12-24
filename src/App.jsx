@@ -67,7 +67,7 @@ function App() {
 
       {/* Fixed transparent 3D WebGL stage */}
       <Canvas
-        camera={{ position: [0.02, -0.05, 0.52] }}
+        camera={{ position: [0.06, -0.03, 0.64], fov: 52 }}
         gl={{
           toneMapping: THREE.ReinhardToneMapping,
           outputColorSpace: THREE.SRGBColorSpace,

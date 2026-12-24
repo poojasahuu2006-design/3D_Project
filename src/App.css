@@ -258,14 +258,14 @@ footer {
 .hero-title-wrap {
   position: relative;
   z-index: 3;
-  transform: translate(-11vw, 8vh);
+  transform: translate(-15vw, 8vh);
   pointer-events: none;
 }
 
 .hero-title-wrap h1 {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(4.2rem, 8.9vw, 8.6rem);
+  font-size: clamp(4.8rem, 10.6vw, 10.2rem);
   line-height: 0.84;
   letter-spacing: -0.035em;
   color: #ffffff;
