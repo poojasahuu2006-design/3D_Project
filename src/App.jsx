@@ -40,7 +40,7 @@ function App() {
 
       <section id="section-1">
         <div className="hero">
-          <h1>We Make Good Shit</h1>
+          <h1>3D Dog Studio</h1>
           <p>Scroll down to explore the 3D scene and hover titles below.</p>
         </div>
       </section>
