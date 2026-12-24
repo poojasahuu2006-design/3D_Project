@@ -6,7 +6,7 @@ import './App.css'
 function App() {
   return (
     <>
-      <Canvas>
+      <Canvas camera={{ position: [0, 0, 0.55] }}>
         <Suspense fallback={null}>
           <Dog />
         </Suspense>
