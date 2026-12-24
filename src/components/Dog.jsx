@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import * as THREE from 'three'
-import { OrbitControls, useAnimations, useGLTF, useTexture } from '@react-three/drei'
+import { useAnimations, useGLTF, useTexture } from '@react-three/drei'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -220,8 +220,6 @@ const Dog = () => {
         rotation={[0, Math.PI / 3.9, 0]}
       />
       <directionalLight position={[0, 5, 5]} color={0xFFFFFF} intensity={10} />
-      {/* Scroll sections add karne ke baad OrbitControls hata dena */}
-      <OrbitControls />
     </>
   )
 }
