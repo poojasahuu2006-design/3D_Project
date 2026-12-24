@@ -230,7 +230,7 @@ const Dog = () => {
         endTrigger: '#section-3',
         start: 'top top',
         end: 'bottom bottom',
-        markers: false,
+        markers: false, // Set true to debug scroll trigger positions
         scrub: true,
       },
     })

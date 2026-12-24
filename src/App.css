@@ -15,6 +15,7 @@ body,
 
 main {
   position: relative;
+  overflow-x: hidden;
 }
 
 section {
@@ -24,7 +25,7 @@ section {
 }
 
 #canvas-elem {
-  background: radial-gradient(circle at 22% 20%, #242b48 0%, #11141e 50%, #0b0d14 100%);
+  background: radial-gradient(circle at 24% 22%, #262e4b 0%, #141724 48%, #0c0e16 100%);
 }
 
 /* Blend transparent aurora glow over dark backdrop */
@@ -39,53 +40,53 @@ section {
   background-image: url(/background-l.png);
   background-repeat: no-repeat;
   background-size: cover;
-  opacity: 0.6;
+  opacity: 0.62;
   mix-blend-mode: screen;
   transition: all 0.3s linear;
 }
 
 #section-1 {
-  --gap: 5rem;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   position: relative;
+  overflow: hidden;
 
   nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 2.5rem;
-    padding-top: 2.6rem;
+    padding: 2.3rem 3.2rem;
+    position: relative;
+    z-index: 3;
 
-    a {
-      color: whitesmoke;
-      text-decoration: none;
+    .nav-elem:nth-child(2) {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
       font-size: 0.78rem;
+      font-weight: 500;
+
+      i {
+        color: #e53935;
+        margin-right: 0.35rem;
+      }
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      font-weight: 700;
-      line-height: 1.05;
-    }
-
-    .nav-elem:nth-child(2) i {
-      color: red;
-      font-style: normal;
-      margin-right: 0.35rem;
-    }
-
-    .menu-btn {
-      background: none;
-      border: none;
-      color: whitesmoke;
-      font-size: 1.3rem;
-      cursor: pointer;
+    svg {
+      max-width: 5.2rem;
+      width: 100%;
+      height: auto;
+      display: block;
     }
   }
 
   .middle {
+    flex: 1;
     display: flex;
-    gap: var(--gap);
+    align-items: center;
+    position: relative;
+    z-index: 3;
 
     .left,
     .right {
@@ -94,75 +95,41 @@ section {
 
     .left {
       display: flex;
-      align-items: center;
       justify-content: flex-end;
-      padding-top: 4.5rem;
-      padding-bottom: 2.5rem;
+      padding-top: 8vh;
+      padding-right: 1rem;
     }
 
     h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 5.8rem;
+      font-size: clamp(4.8rem, 9.6vw, 9rem);
       font-weight: 700;
       line-height: 0.82;
       letter-spacing: -0.03em;
       text-align: right;
-    }
-  }
-
-  .bottom {
-    display: flex;
-    gap: var(--gap);
-
-    .left,
-    .right {
-      width: 50%;
-    }
-
-    .right {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      max-width: 22rem;
-
-      .lead {
-        font-size: 1.05rem;
-        font-weight: 300;
-        line-height: 1.4;
-      }
-
-      .sub {
-        font-size: 0.72rem;
-        font-weight: 300;
-        line-height: 1.55;
-        opacity: 0.65;
-      }
-
-      .social-row {
-        margin-top: 1.2rem;
-        font-size: 0.65rem;
-        opacity: 0.7;
-      }
+      color: #ffffff;
     }
   }
 
   .first-line {
-    width: 35rem;
-    background-color: rgba(255, 0, 0, 0.396);
+    width: 44vw;
     height: 1px;
+    background-color: rgba(229, 57, 53, 0.72);
     position: absolute;
-    transform: rotate(45deg) translate(0, -17rem);
+    left: -4vw;
+    bottom: 24vh;
+    transform: rotate(45deg);
     pointer-events: none;
   }
 
   .second-line {
-    width: 10rem;
-    background-color: rgba(255, 0, 0, 0.396);
+    width: 11vw;
     height: 1px;
+    background-color: rgba(229, 57, 53, 0.72);
     position: absolute;
-    transform: rotate(135deg);
-    top: 28%;
-    right: 12%;
+    top: 43vh;
+    right: 12vw;
+    transform: rotate(-45deg);
     pointer-events: none;
   }
 }
@@ -202,7 +169,7 @@ section {
   }
 }
 
-main:has(#section-2 .title:hover) #canvas-elem::after,
+/* Reveal hovered project background behind the 3D dog */
 main:has(#section-2 .title:hover) #canvas-elem {
   background: transparent;
 }
@@ -231,42 +198,80 @@ main:has(#section-2 .title:hover) #canvas-elem::after {
   }
 }
 
-main:has(#section-2 .title[img-title="tomorrowland"]:hover) .images #tomorrowland { opacity: 1; background-color: rgb(4, 7, 24); }
-main:has(#section-2 .title[img-title="navy-pier"]:hover) .images #navy-pier { opacity: 1; background-color: rgb(4, 7, 24); }
-main:has(#section-2 .title[img-title="msi-chicago"]:hover) .images #msi-chicago { opacity: 1; background-color: rgb(4, 7, 24); }
-main:has(#section-2 .title[img-title="phone"]:hover) .images #phone { opacity: 1; background-color: rgb(4, 7, 24); }
-main:has(#section-2 .title[img-title="kikk"]:hover) .images #kikk { opacity: 1; background-color: rgba(1, 15, 92, 0.679); }
-main:has(#section-2 .title[img-title="kennedy"]:hover) .images #kennedy { opacity: 1; background-color: rgb(4, 7, 24); }
-main:has(#section-2 .title[img-title="opera"]:hover) .images #opera { opacity: 1; background-color: rgb(176, 4, 4); }
-
-/* Compact ethos and footer styling */
-#section-3 {
-  display: flex;
-  align-items: flex-end;
-  padding: 6rem 10vw;
-  overflow: hidden;
-  background: linear-gradient(180deg, rgba(16, 17, 23, 0) 0%, rgba(16, 17, 23, 0.25) 60%, #101117 100%);
+main:has(#section-2 .title[img-title="tomorrowland"]:hover) .images #tomorrowland {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
 }
-.diag-line-ethos { position: absolute; width: 22vw; height: 1px; left: 11vw; bottom: 18vh; background: rgba(229, 57, 53, 0.78); transform: rotate(45deg); pointer-events: none; }
-.ethos-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: end; }
-.ethos-content h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.6rem; line-height: 1.08; margin-bottom: 1.8rem; }
-.ethos-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; font-size: 0.84rem; line-height: 1.7; color: rgba(205, 212, 226, 0.72); }
-.section-eyebrow { display: flex; align-items: center; gap: 0.7rem; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.6; margin-bottom: 1.2rem; }
-.eyebrow-bar { width: 24px; height: 1px; background: #e53935; }
-.accent { color: #e53935; }
-.discover-link { display: inline-flex; flex-direction: column; gap: 0.6rem; margin-top: 1.4rem; color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 600; }
-.discover-underline { width: calc(100% + 22px); height: 2px; background: #e53935; }
 
-#section-4 { position: relative; z-index: 2; background: #101117; padding: 3rem 14vw 2.4rem; }
-.footer-stamp { display: flex; flex-direction: column; align-items: flex-end; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.2rem; line-height: 0.86; margin-bottom: 2.4rem; }
-.footer-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 4rem; }
-.footer-cities { display: flex; gap: 8vw; }
-.city-item { font-weight: 300; font-size: 1.4rem; display: inline-flex; align-items: baseline; gap: 0.3rem; }
-.city-dot { width: 2.5px; height: 2.5px; border-radius: 50%; background: #d94b4b; transform: translateY(-1px); }
-.footer-socials, .footer-bottom, .footer-contact, .footer-meta, .footer-lang { display: flex; align-items: center; gap: 0.9rem; font-size: 0.72rem; color: rgba(205, 212, 226, 0.55); }
-.footer-socials a, .footer-meta a { color: rgba(205, 212, 226, 0.72); text-decoration: none; }
-.footer-email { color: #fff; text-decoration: none; font-weight: 500; }
-.footer-bottom { justify-content: space-between; padding-top: 1.8rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.footer-dash { width: 28px; height: 1px; background: rgba(255, 255, 255, 0.22); }
-.scroll-target-dot { position: fixed; right: 2.6rem; bottom: 2rem; z-index: 20; width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45); display: flex; align-items: center; justify-content: center; }
-.target-core { width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+main:has(#section-2 .title[img-title="navy-pier"]:hover) .images #navy-pier {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
+}
+
+main:has(#section-2 .title[img-title="msi-chicago"]:hover) .images #msi-chicago {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
+}
+
+main:has(#section-2 .title[img-title="phone"]:hover) .images #phone {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
+}
+
+main:has(#section-2 .title[img-title="kikk"]:hover) .images #kikk {
+  opacity: 1;
+  background-color: rgba(1, 15, 92, 0.679);
+}
+
+main:has(#section-2 .title[img-title="kennedy"]:hover) .images #kennedy {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
+}
+
+main:has(#section-2 .title[img-title="opera"]:hover) .images #opera {
+  opacity: 1;
+  background-color: rgb(176, 4, 4);
+}
+
+.target-dot {
+  position: fixed;
+  right: 2.6rem;
+  bottom: 2rem;
+  z-index: 20;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #ffffff;
+  }
+}
+
+
+.target-dot {
+  position: fixed;
+  right: 2.6rem;
+  bottom: 2rem;
+  z-index: 20;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #ffffff;
+  }
+}
