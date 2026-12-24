@@ -1,10 +1,11 @@
 :root {
-  --bg: #08090c;
-  --fg: #f4f3ef;
-  --muted: rgba(244, 243, 239, 0.58);
-  --hairline: rgba(244, 243, 239, 0.14);
-  --accent: #e03c31;
-  --font-serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --bg: #151822;
+  --bg-deep: #0b0d14;
+  --fg: #ffffff;
+  --muted: rgba(255, 255, 255, 0.58);
+  --hairline: rgba(255, 255, 255, 0.14);
+  --accent: #e53935;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -43,7 +44,12 @@ main {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background-color: var(--bg);
+  background: radial-gradient(
+      circle at 25% 22%,
+      #272d48 0%,
+      #171b28 45%,
+      #0e1018 100%
+    );
 }
 
 .images img {
@@ -53,25 +59,32 @@ main {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
   transition:
     opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
+/* Transparent aurora glow PNG stays vivid over deep midnight slate */
 .images img.bg-default {
-  opacity: 0.92;
+  opacity: 0.55;
   transform: scale(1);
+  mix-blend-mode: screen;
 }
 
-.bg-vignette {
+/* Only gently dims bright hover project images so text stays legible */
+.bg-hover-scrim {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 38% 50%, rgba(8, 9, 12, 0.08) 0%, rgba(8, 9, 12, 0.72) 85%),
-    linear-gradient(180deg, rgba(8, 9, 12, 0.45) 0%, rgba(8, 9, 12, 0.25) 50%, rgba(8, 9, 12, 0.78) 100%);
+  background: rgba(8, 10, 16, 0.38);
+  opacity: 0;
+  transition: opacity 0.35s ease;
   pointer-events: none;
+}
+
+main:has(.title:hover) .bg-hover-scrim {
+  opacity: 1;
 }
 
 /* ---------- Fixed top navigation ---------- */
@@ -84,7 +97,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2rem 5vw;
+  padding: 2.1rem 3.4rem;
   pointer-events: none;
 }
 
@@ -95,51 +108,52 @@ main {
 .brand {
   color: var(--fg);
   text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-}
-
-.dot,
-.accent {
-  color: var(--accent);
 }
 
 .nav-reel {
   color: var(--fg);
   text-decoration: none;
   font-size: 0.78rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  opacity: 0.8;
+  gap: 0.55rem;
+  opacity: 0.92;
   transition: opacity 0.25s ease;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .nav-reel:hover {
   opacity: 1;
 }
 
-.reel-arrow {
+.reel-chevron {
   color: var(--accent);
-  font-size: 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .menu-btn {
   background: none;
   border: none;
   cursor: pointer;
-  width: 34px;
-  height: 22px;
+  width: 24px;
+  height: 16px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 7px;
-  padding: 2px;
+  justify-content: space-between;
+  padding: 0;
 }
 
 .menu-line {
@@ -147,15 +161,19 @@ main {
   width: 100%;
   height: 1.5px;
   background-color: var(--fg);
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.28s ease, opacity 0.2s ease;
 }
 
 .menu-line.open-1 {
-  transform: translateY(4.25px) rotate(45deg);
+  transform: translateY(7.25px) rotate(45deg);
 }
 
 .menu-line.open-2 {
-  transform: translateY(-4.25px) rotate(-45deg);
+  opacity: 0;
+}
+
+.menu-line.open-3 {
+  transform: translateY(-7.25px) rotate(-45deg);
 }
 
 /* ---------- Overlay Menu ---------- */
@@ -163,8 +181,8 @@ main {
   position: fixed;
   inset: 0;
   z-index: 15;
-  background: rgba(8, 9, 12, 0.94);
-  backdrop-filter: blur(16px);
+  background: rgba(11, 13, 20, 0.94);
+  backdrop-filter: blur(18px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -221,109 +239,94 @@ footer {
   background-color: var(--accent);
 }
 
-/* ---------- Section 1: Hero ---------- */
-#section-1 {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-top: 11rem;
-  padding-bottom: 3.5rem;
-}
-
-.hero-top,
-.hero-bottom {
-  display: flex;
-  width: 100%;
-  align-items: flex-end;
-}
-
-.hero-spacer {
-  flex: 1.05;
-}
-
-.hero-heading,
-.hero-meta {
-  flex: 1;
-}
-
-.hero-heading h1 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(3.6rem, 7.6vw, 7.2rem);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  text-align: right;
-  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-}
-
-.hero-meta {
-  max-width: 470px;
-  margin-left: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-.hero-lead {
-  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
-  font-weight: 400;
-  line-height: 1.45;
-  color: var(--fg);
-}
-
-.hero-sub {
-  font-size: 0.88rem;
-  font-weight: 300;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-.hero-links {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 0.4rem;
-}
-
-.hero-links a {
-  color: var(--fg);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.hero-links a:hover {
+.accent {
   color: var(--accent);
 }
 
-.scroll-cue {
-  position: absolute;
-  left: 5vw;
-  bottom: 3.2rem;
-  display: inline-flex;
+/* ---------- Section 1: Pure Dogstudio Hero ---------- */
+#section-1 {
+  height: 100vh;
+  min-height: 640px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
   align-items: center;
-  gap: 0.8rem;
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  transition: color 0.25s ease;
+  justify-content: center;
 }
 
-.scroll-cue:hover {
-  color: var(--fg);
+/* Giant 4-line stacked headline overlapping left-center of the dog */
+.hero-title-wrap {
+  position: relative;
+  z-index: 3;
+  transform: translate(-11vw, 8vh);
+  pointer-events: none;
 }
 
-.scroll-line {
-  display: inline-block;
-  width: 36px;
+.hero-title-wrap h1 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(4.2rem, 8.9vw, 8.6rem);
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  user-select: none;
+}
+
+/* Iconic thin diagonal crimson lines */
+.diag-line {
+  position: absolute;
   height: 1px;
-  background-color: var(--accent);
+  background-color: rgba(229, 57, 53, 0.78);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.diag-line-left {
+  width: 44vw;
+  left: -4vw;
+  bottom: 26vh;
+  transform: rotate(45deg);
+  transform-origin: center;
+}
+
+.diag-line-right {
+  width: 11vw;
+  right: 12vw;
+  top: 43vh;
+  transform: rotate(-45deg);
+  transform-origin: center;
+}
+
+/* Subtle bottom-right circular target dot */
+.hero-target-dot {
+  position: absolute;
+  right: 3.4rem;
+  bottom: 2.2rem;
+  z-index: 4;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hero-target-dot:hover {
+  border-color: var(--fg);
+  transform: scale(1.18);
+}
+
+.target-core {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #ffffff;
 }
 
 /* ---------- Section 2: Featured Projects ---------- */
@@ -351,7 +354,7 @@ footer {
   padding: 1.8rem 0;
   border-bottom: 1px solid var(--hairline);
   cursor: pointer;
-  opacity: 0.72;
+  opacity: 0.78;
   transition: opacity 0.3s ease;
 }
 
@@ -385,10 +388,10 @@ footer {
 
 .title h2 {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(2.1rem, 4.9vw, 4.6rem);
   line-height: 1.04;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -438,9 +441,9 @@ main:has(.title[img-title='opera']:hover) .images #opera {
 
 .ethos-left h2 {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(2.4rem, 4.4vw, 4.2rem);
-  line-height: 1.06;
+  line-height: 1.04;
   letter-spacing: -0.02em;
 }
 
@@ -459,31 +462,25 @@ main:has(.title[img-title='opera']:hover) .images #opera {
   color: var(--muted);
 }
 
-.discover-link {
-  margin-top: 0.8rem;
+.ethos-links {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+.ethos-links a {
   color: var(--fg);
   text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  width: fit-content;
+  transition: color 0.2s ease;
 }
 
-.discover-underline {
-  display: block;
-  width: 100%;
-  height: 1.5px;
-  background-color: var(--accent);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-
-.discover-link:hover .discover-underline {
-  transform: scaleX(0.6);
+.ethos-links a:hover {
+  color: var(--accent);
 }
 
 /* ---------- Section 4: Footer ---------- */
@@ -502,7 +499,7 @@ main:has(.title[img-title='opera']:hover) .images #opera {
 
 .city-col h3 {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(1.8rem, 2.8vw, 2.6rem);
   margin-bottom: 0.5rem;
 }
@@ -526,28 +523,38 @@ main:has(.title[img-title='opera']:hover) .images #opera {
   color: var(--muted);
 }
 
-.footer-social a {
+.footer-top-link {
   color: var(--fg);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.footer-social a:hover {
+.footer-top-link:hover {
   color: var(--accent);
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .hero-spacer {
+  .top-nav {
+    padding: 1.5rem 1.8rem;
+  }
+
+  .nav-reel {
     display: none;
   }
 
-  .hero-heading h1 {
-    text-align: left;
+  .hero-title-wrap {
+    transform: translate(-4vw, 4vh);
   }
 
-  .hero-meta {
-    margin-left: 0;
+  .diag-line-left {
+    width: 75vw;
+    left: -18vw;
+  }
+
+  .diag-line-right {
+    width: 24vw;
+    right: 4vw;
   }
 
   .title {

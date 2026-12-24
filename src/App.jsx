@@ -56,18 +56,18 @@ function App() {
 
   return (
     <main>
-      {/* Fullscreen layered backgrounds */}
+      {/* Fullscreen layered backgrounds (deep midnight slate + transparent aurora glow) */}
       <div className="images" aria-hidden="true">
         <img className="bg-default" src="/background-l.png" alt="" />
         {PROJECTS.map(({ key, src }) => (
           <img key={key} id={key} src={src} alt="" />
         ))}
-        <div className="bg-vignette" />
+        <div className="bg-hover-scrim" />
       </div>
 
       {/* Fixed transparent 3D WebGL stage */}
       <Canvas
-        camera={{ position: [0, 0, 0.55] }}
+        camera={{ position: [0.02, -0.05, 0.52] }}
         gl={{
           toneMapping: THREE.ReinhardToneMapping,
           outputColorSpace: THREE.SRGBColorSpace,
@@ -90,11 +90,12 @@ function App() {
       {/* Fixed minimal navigation bar */}
       <nav className="top-nav">
         <a href="#section-1" className="brand">
-          DOGSTUDIO<span className="dot">.</span>
+          <span>DOGSTUDIO</span>
+          <span>/ DEPT.</span>
         </a>
 
         <a href="#section-2" className="nav-reel">
-          <span className="reel-arrow" aria-hidden="true">▸</span>
+          <span className="reel-chevron" aria-hidden="true">›</span>
           Our Showreel
         </a>
 
@@ -107,10 +108,11 @@ function App() {
         >
           <span className={`menu-line ${menuOpen ? 'open-1' : ''}`} />
           <span className={`menu-line ${menuOpen ? 'open-2' : ''}`} />
+          <span className={`menu-line ${menuOpen ? 'open-3' : ''}`} />
         </button>
       </nav>
 
-      {/* Lightweight overlay menu */}
+      {/* Overlay Menu */}
       <div className={`menu-overlay ${menuOpen ? 'is-open' : ''}`}>
         <a href="#section-1" onClick={() => setMenuOpen(false)}>
           Home
@@ -126,46 +128,26 @@ function App() {
         </a>
       </div>
 
-      {/* Section 1: Hero */}
+      {/* Section 1: Pure dramatic Dogstudio hero */}
       <section id="section-1">
-        <div className="hero-top">
-          <div className="hero-spacer" />
-          <div className="hero-heading">
-            <h1>
-              We <br />
-              Make Good <br />
-              Work<span className="accent">.</span>
-            </h1>
-          </div>
+        <span className="diag-line diag-line-left" aria-hidden="true" />
+        <span className="diag-line diag-line-right" aria-hidden="true" />
+
+        <div className="hero-title-wrap">
+          <h1>
+            <span>We</span>
+            <span>Make</span>
+            <span>Good</span>
+            <span>Work</span>
+          </h1>
         </div>
 
-        <div className="hero-bottom">
-          <div className="hero-spacer" />
-          <div className="hero-meta">
-            <p className="hero-lead">
-              Dogstudio is a multidisciplinary creative studio at the
-              intersection of art, design and technology.
-            </p>
-            <p className="hero-sub">
-              Our goal is to deliver amazing experiences that make people talk,
-              and build strategic value for brands, tech, entertainment, arts
-              &amp; culture.
-            </p>
-            <div className="hero-links">
-              <a href="#section-2">Fb</a>
-              <span>/</span>
-              <a href="#section-2">Ins</a>
-              <span>/</span>
-              <a href="#section-2">Dri</a>
-              <span>/</span>
-              <a href="#section-2">Tw</a>
-            </div>
-          </div>
-        </div>
-
-        <a href="#section-2" className="scroll-cue">
-          <span className="scroll-line" aria-hidden="true" />
-          Scroll to explore
+        <a
+          href="#section-2"
+          className="hero-target-dot"
+          aria-label="Scroll to Featured Projects"
+        >
+          <span className="target-core" />
         </a>
       </section>
 
@@ -205,47 +187,45 @@ function App() {
 
           <div className="ethos-right">
             <p>
-              Dogstudio is a design &amp; technology firm working globally from
-              offices based in Belgium and Chicago. Our strong focus on
-              producing high quality &amp; emotional brandings, digital products
-              and experiences became a signature.
+              Dogstudio is a multidisciplinary creative studio at the
+              intersection of art, design and technology — delivering amazing
+              experiences that make people talk and build strategic value for
+              brands, tech, entertainment, arts &amp; culture.
             </p>
-            <p>
-              We&apos;re passionate about moving people and solving problems for
-              the like-minded. Think of us as a creative partner obsessed with
-              craft, motion, and interactive 3D storytelling.
-            </p>
-            <a href="#section-4" className="discover-link">
-              Discover our values
-              <span className="discover-underline" aria-hidden="true" />
-            </a>
+            <div className="ethos-links">
+              <a href="#section-2">Fb</a>
+              <span>/</span>
+              <a href="#section-2">Ins</a>
+              <span>/</span>
+              <a href="#section-2">Dri</a>
+              <span>/</span>
+              <a href="#section-2">Tw</a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Section 4: Footer */}
       <footer id="section-4">
-        <div className="footer-top">
-          <div className="footer-cities">
-            {CITIES.map((city) => (
-              <div key={city} className="city-col">
-                <h3>
-                  {city}
-                  <span className="accent">.</span>
-                </h3>
-                <p>Creative Direction &amp; Production</p>
-              </div>
-            ))}
-          </div>
+        <div className="footer-cities">
+          {CITIES.map((city) => (
+            <div key={city} className="city-col">
+              <h3>
+                {city}
+                <span className="accent">.</span>
+              </h3>
+              <p>Creative Direction &amp; Production</p>
+            </div>
+          ))}
         </div>
 
         <div className="footer-bottom">
           <span className="footer-brand">
-            DOGSTUDIO<span className="dot">.</span> — Interactive Clone Practice
+            DOGSTUDIO / DEPT. — Interactive Clone Practice
           </span>
-          <div className="footer-social">
-            <a href="#section-1">Back to top ↑</a>
-          </div>
+          <a href="#section-1" className="footer-top-link">
+            Back to top ↑
+          </a>
         </div>
       </footer>
     </main>
