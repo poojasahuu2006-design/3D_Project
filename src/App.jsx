@@ -7,23 +7,30 @@ import './App.css'
 function App() {
   return (
     <>
-    <main>
-      <Canvas style={{
-        height:"100vh",
-        width:"100vw",
-        position:"absolute",
-        top:0,
-        left:0,
-      }
-
-      }>
-
-      </Canvas>
-      <section></section>
-      <section></section>
-      <section></section>
-    </main>
-      
+      <main>
+        <Canvas
+          camera={{ position: [0, 0, 0.55] }}
+          gl={{
+            toneMapping: THREE.ReinhardToneMapping,
+            outputColorSpace: THREE.SRGBColorSpace,
+          }}
+          style={{
+            height: '100vh',
+            width: '100vw',
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            zIndex: 1,
+          }}
+        >
+          <Suspense fallback={null}>
+            <Dog />
+          </Suspense>
+        </Canvas>
+        <section></section>
+        <section></section>
+        <section></section>
+      </main>
     </>
   )
 }

@@ -18,4 +18,6 @@ main{
 section{
   min-height: 100vh;
   border:2px solid white;
+  position: relative;
+  z-index: 2;
 }
