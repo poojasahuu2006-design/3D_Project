@@ -21,6 +21,9 @@ function App() {
             top: 0,
             left: 0,
             zIndex: 1,
+            backgroundImage: 'url(/background-l.png)',
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: 'cover',
           }}
         >
           <Suspense fallback={null}>
