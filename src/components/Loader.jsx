@@ -200,8 +200,7 @@ const Loader = ({ onReveal }) => {
       aria-label={`Loading ${formatted} percent`}
     >
       <div className="loader-brand">
-        <span>DOGSTUDIO</span>
-        <span>/ DEPT.</span>
+        <span>PoojaStudio</span>
       </div>
 
       <span className="loader-diag" aria-hidden="true" />
