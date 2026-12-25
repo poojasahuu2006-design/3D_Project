@@ -1,100 +1,102 @@
 import { useEffect, useRef, useState } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
 import { useProgress } from '@react-three/drei'
-import SceneErrorBoundary from './SceneErrorBoundary'
 import './Loader.css'
 
 // Smooth cubic easing for steady, unhurried progress motion
 const easeInOutCubic = (t) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 
-// Slowly rotating 3D rings and crystalline core for the preloader
-const LoaderSculpture = ({ progressRef, leavingRef }) => {
-  const groupRef = useRef(null)
-  const coreRef = useRef(null)
-  const outerRingRef = useRef(null)
-  const innerRingRef = useRef(null)
+// Layered geometric dog bust SVG (rendered as dark silhouette + progressive fill)
+const DogMark = ({ variant }) => (
+  <svg
+    className={`loader-dog-svg ${variant}`}
+    viewBox="0 0 320 320"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id={`fur-main-${variant}`} x1="60" y1="40" x2="265" y2="275" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#354372" />
+        <stop offset="42%" stopColor="#1b233c" />
+        <stop offset="100%" stopColor="#0f1423" />
+      </linearGradient>
+      <linearGradient id={`fur-cyan-${variant}`} x1="150" y1="40" x2="268" y2="190" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#5ec8d8" stopOpacity="0.92" />
+        <stop offset="55%" stopColor="#2b6b84" stopOpacity="0.78" />
+        <stop offset="100%" stopColor="#182742" stopOpacity="0.95" />
+      </linearGradient>
+      <linearGradient id={`fur-violet-${variant}`} x1="64" y1="120" x2="195" y2="278" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.7" />
+        <stop offset="55%" stopColor="#3c3468" stopOpacity="0.88" />
+        <stop offset="100%" stopColor="#13182a" stopOpacity="0.95" />
+      </linearGradient>
+      <linearGradient id={`rim-crimson-${variant}`} x1="60" y1="275" x2="268" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#e53935" stopOpacity="0.9" />
+        <stop offset="55%" stopColor="#a78bfa" stopOpacity="0.6" />
+        <stop offset="100%" stopColor="#5ec8d8" stopOpacity="0.9" />
+      </linearGradient>
+    </defs>
 
-  useFrame((state, delta) => {
-    const t = state.clock.elapsedTime
-    const ratio = progressRef.current / 100
-    const exitBoost = leavingRef.current ? 0.65 : 1
+    {variant === 'silhouette' ? (
+      <path
+        d="M54 276 L68 212 L84 162 L104 128 L116 44 L142 98 L146 100 L166 36 L184 114 L208 140 L256 166 L268 174 L260 188 L236 198 L242 206 L212 214 L186 212 L194 246 L214 278 Z"
+        fill="rgba(22, 29, 49, 0.55)"
+        stroke="rgba(167, 139, 250, 0.28)"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+    ) : (
+      <g strokeLinejoin="round">
+        {/* Back ear */}
+        <polygon points="104,128 116,44 142,98" fill={`url(#fur-violet-${variant})`} />
+        <polygon points="116,44 134,104 118,122" fill="#0d111e" opacity="0.72" />
 
-    if (groupRef.current) {
-      groupRef.current.rotation.y += delta * (0.28 + ratio * 0.22) * exitBoost
-      groupRef.current.position.y = Math.sin(t * 1.1) * 0.06
-      const targetScale = leavingRef.current ? 1.16 : 1
-      const s =
-        groupRef.current.scale.x +
-        (targetScale - groupRef.current.scale.x) * Math.min(1, delta * 2.2)
-      groupRef.current.scale.setScalar(s)
-    }
+        {/* Front ear */}
+        <polygon points="146,100 166,36 184,114" fill={`url(#fur-cyan-${variant})`} />
+        <polygon points="166,36 176,108 158,106" fill="#0c111d" opacity="0.65" />
 
-    if (coreRef.current) {
-      coreRef.current.rotation.x += delta * 0.32
-      coreRef.current.rotation.z += delta * 0.18
-      const pulse = 0.94 + Math.sin(t * 1.5) * 0.05
-      coreRef.current.scale.setScalar(pulse)
-    }
+        {/* Crown, brow, and muzzle bridge */}
+        <polygon points="104,128 142,98 184,114 146,154" fill={`url(#fur-main-${variant})`} />
+        <polygon points="146,154 184,114 208,140 182,168" fill={`url(#fur-cyan-${variant})`} opacity="0.88" />
+        <polygon points="184,114 208,140 256,166 206,162" fill={`url(#fur-cyan-${variant})`} />
 
-    if (outerRingRef.current) {
-      outerRingRef.current.rotation.x = Math.PI / 3 + Math.sin(t * 0.45) * 0.22
-      outerRingRef.current.rotation.z += delta * 0.18
-    }
+        {/* Snout, nose pad, and lower jaw */}
+        <polygon points="206,162 256,166 260,188 208,196" fill={`url(#fur-main-${variant})`} />
+        <polygon points="256,166 268,174 260,188 248,180" fill="#05070c" />
+        <polygon points="208,196 236,198 242,206 212,214 186,212" fill="#121728" />
 
-    if (innerRingRef.current) {
-      innerRingRef.current.rotation.y = Math.PI / 4 + Math.cos(t * 0.55) * 0.24
-      innerRingRef.current.rotation.x -= delta * 0.24
-    }
-  })
+        {/* Cheek and angular ruff */}
+        <polygon points="146,154 182,168 208,196 164,198" fill={`url(#fur-violet-${variant})`} opacity="0.92" />
+        <polygon points="164,198 208,196 186,212 148,224" fill="#171f36" />
+        <polygon points="104,128 146,154 164,198 122,204 84,162" fill={`url(#fur-violet-${variant})`} />
 
-  return (
-    <group ref={groupRef}>
-      <mesh ref={coreRef}>
-        <octahedronGeometry args={[0.72, 0]} />
-        <meshStandardMaterial
-          color="#1a2238"
-          metalness={0.85}
-          roughness={0.22}
-          emissive="#1e3a5f"
-          emissiveIntensity={0.45}
+        {/* Neck and shoulders */}
+        <polygon points="84,162 122,204 148,224 136,246 68,212" fill="#182038" />
+        <polygon points="68,212 136,246 122,282 54,276" fill={`url(#fur-violet-${variant})`} opacity="0.85" />
+        <polygon points="136,246 148,224 186,212 194,246 214,278 122,282" fill={`url(#fur-main-${variant})`} />
+        <polygon points="148,224 186,212 162,258" fill="#101627" opacity="0.7" />
+        <polygon points="186,212 194,246 214,278 162,258" fill="#1f3a52" opacity="0.65" />
+
+        {/* Glossy black eye with subtle lower teal sheen */}
+        <path d="M174 148 Q186 138 199 148 Q186 155 174 148 Z" fill="#020306" />
+        <path d="M178 150 Q186 154 195 149" stroke="#3bb2c4" strokeWidth="1.2" strokeLinecap="round" opacity="0.78" />
+        <circle cx="184" cy="145" r="1.4" fill="#d7f3f9" opacity="0.55" />
+
+        {/* Crisp rim highlight contour */}
+        <path
+          d="M54 276 L68 212 L84 162 L104 128 L116 44 L142 98 L146 100 L166 36 L184 114 L208 140 L256 166 L268 174 L260 188 L236 198 L242 206 L212 214 L186 212 L194 246 L214 278"
+          stroke={`url(#rim-crimson-${variant})`}
+          strokeWidth="1.4"
+          strokeLinecap="round"
         />
-      </mesh>
 
-      <mesh ref={outerRingRef}>
-        <torusGeometry args={[1.38, 0.018, 16, 120]} />
-        <meshStandardMaterial
-          color="#e53935"
-          emissive="#e53935"
-          emissiveIntensity={0.8}
-          metalness={0.4}
-          roughness={0.25}
-        />
-      </mesh>
-
-      <mesh ref={innerRingRef}>
-        <torusGeometry args={[1.08, 0.014, 16, 100]} />
-        <meshStandardMaterial
-          color="#5ec8d8"
-          emissive="#3b82a6"
-          emissiveIntensity={0.65}
-          metalness={0.7}
-          roughness={0.2}
-        />
-      </mesh>
-
-      <mesh rotation={[0.4, 0.8, 0]}>
-        <icosahedronGeometry args={[1.65, 1]} />
-        <meshBasicMaterial
-          color="#6b7aa1"
-          wireframe
-          transparent
-          opacity={0.14}
-        />
-      </mesh>
-    </group>
-  )
-}
+        {/* Thin subtle geometric facet highlights */}
+        <path d="M116 44 L126 108 M166 36 L182 114 M208 140 L256 166" stroke="rgba(229, 57, 53, 0.55)" strokeWidth="0.9" />
+      </g>
+    )}
+  </svg>
+)
 
 const Loader = ({ onReveal }) => {
   const { active, progress, errors } = useProgress()
@@ -107,7 +109,6 @@ const Loader = ({ onReveal }) => {
   const assetsDoneRef = useRef(false)
   const startedAtRef = useRef(0)
   const completedRef = useRef(false)
-  const leavingRef = useRef(false)
   const onRevealRef = useRef(onReveal)
 
   useEffect(() => {
@@ -164,7 +165,6 @@ const Loader = ({ onReveal }) => {
         if (!completedRef.current) {
           completedRef.current = true
           leaveTimer = window.setTimeout(() => {
-            leavingRef.current = true
             setIsLeaving(true)
             onRevealRef.current?.()
             hideTimer = window.setTimeout(() => setIsHidden(true), 1350)
@@ -190,6 +190,7 @@ const Loader = ({ onReveal }) => {
   }
 
   const formatted = String(displayProgress).padStart(2, '0')
+  const revealInset = 100 - displayProgress
 
   return (
     <div
@@ -206,22 +207,16 @@ const Loader = ({ onReveal }) => {
       <span className="loader-diag" aria-hidden="true" />
 
       <div className="loader-stage">
-        <div className="loader-canvas-wrap" aria-hidden="true">
-          <SceneErrorBoundary>
-            <Canvas
-              camera={{ position: [0, 0, 5], fov: 42 }}
-              gl={{ antialias: true, alpha: true }}
+        <div className="loader-dog-wrap" aria-hidden="true">
+          <div className="loader-dog-card">
+            <DogMark variant="silhouette" />
+            <div
+              className="loader-dog-fill"
+              style={{ clipPath: `inset(${revealInset}% 0 0 0)` }}
             >
-              <ambientLight intensity={0.45} />
-              <pointLight position={[3.5, 2.5, 4]} color="#7dd3fc" intensity={22} />
-              <pointLight position={[-3.5, -2, 3]} color="#a78bfa" intensity={16} />
-              <pointLight position={[0, -3, -2]} color="#e53935" intensity={12} />
-              <LoaderSculpture
-                progressRef={progressRef}
-                leavingRef={leavingRef}
-              />
-            </Canvas>
-          </SceneErrorBoundary>
+              <DogMark variant="filled" />
+            </div>
+          </div>
         </div>
 
         <div className="loader-counter">
