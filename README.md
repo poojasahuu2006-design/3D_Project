@@ -1,17 +1,15 @@
-# 3D Dog Studio Clone
+# PoojaStudio — Interactive 3D Footwear Lab
 
-An interactive 3D web experience built with **React**, **Vite**, **Three.js / React Three Fiber**, **Drei**, and **GSAP (ScrollTrigger)**.
-
-> Note: This is an educational/practice project inspired by Dogstudio. Do not use third-party brand names or assets commercially without permission.
+An interactive 3D web experience built with **React**, **Vite**, **Three.js / React Three Fiber**, **Drei**, and **GSAP (ScrollTrigger)** to explore real-time glTF 2.0 rendering, PBR material variants, custom GLSL shaders, and scroll-driven choreography.
 
 ## Features
 
-- Draco-compressed 3D dog model (`public/models/dog.drc.glb`) with idle animation (`Take 001`)
-- Custom GLSL `onBeforeCompile` matcap transition shader across 20 matcaps (`public/matcap/`)
-- Procedural glossy black-pupil eye matcap separated from body fur normals
-- Scroll-driven position & rotation timeline with GSAP `ScrollTrigger`
-- Project title hover transitions syncing fullscreen backgrounds and 3D dog matcaps
-- Production `netlify.toml` with security headers, CSP, caching, and SPA redirects
+- **glTF 2.0 & `KHR_materials_variants`:** Dynamically extracts and swaps three PBR finishes (`Midnight`, `Beach`, `Street`) packed into a single shared-geometry sneaker asset (`public/models/shoe.glb`).
+- **Custom GLSL Shader (`onBeforeCompile`):** Diagonal heel-to-toe colorway wipe transition with a glowing leading seam edge, preserving full normal-mapped PBR lighting and occlusion.
+- **Prism Shader Mode:** Real-time view-space normal Fresnel thin-film iridescence powered by an animated cosine palette shader.
+- **Procedural Studio Lighting:** CSP-friendly `<Environment>` with `<Lightformer>` softboxes (zero external HDR network fetches), directional rim lighting, and `<ContactShadows>`.
+- **Scroll Choreography & Parallax:** GSAP `ScrollTrigger` transitions the sneaker smoothly across Overview, Editions, and Craft sections alongside continuous floating motion and mouse parallax.
+- **Interactive UI:** Hero colorway swatch switcher, edition hover/click backdrop crossfades, animated navigation drawer (`Esc` to close), custom geometric sneaker preloader, and WebGL error boundary.
 
 ## Local Development
 
@@ -27,6 +25,13 @@ npm run lint
 npm run build
 npm run preview
 ```
+
+## Credits & Licensing
+
+- **3D Model (`public/models/shoe.glb`):** *Materials Variants Shoe* — © 2021, Shopify, from the official [KhronosGroup/glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe) repository. Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Used here with attribution and modified dynamically at runtime via custom GLSL shaders.
+- **Editorial Backdrops (`public/images/`):** Original AI-generated abstract and architectural background imagery created specifically for this project.
+- **Typography:** Inter and Playfair Display via Google Fonts.
+- **Note on Git History:** If you cloned or forked this project from an earlier educational prototype before the footwear redesign, create a fresh git history before publishing publicly to GitHub so no older assets remain in commit history.
 
 ## Deploy to Netlify
 
