@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useCallback, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import * as THREE from 'three'
 import './App.css'
@@ -7,12 +7,13 @@ import Loader from './components/Loader'
 import SceneErrorBoundary from './components/SceneErrorBoundary'
 
 function App() {
-
+  const [revealed, setRevealed] = useState(false)
+  const handleReveal = useCallback(() => setRevealed(true), [])
 
   return (
     <>
-      <Loader />
-      <main>
+      <Loader onReveal={handleReveal} />
+      <main className={revealed ? 'is-revealed' : ''}>
         <div className="images">
           <img id='tomorrowland' src="/tommorowland.png" alt="" />
           <img id='navy-pier' src="/navy-pier.png" alt="" />

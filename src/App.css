@@ -26,6 +26,16 @@ section {
 
 #canvas-elem {
   background: radial-gradient(circle at 24% 22%, #262e4b 0%, #141724 48%, #0c0e16 100%);
+  opacity: 0.35;
+  transform: scale(1.05);
+  transition:
+    opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main.is-revealed #canvas-elem {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* Blend transparent aurora glow over dark backdrop */
@@ -59,6 +69,11 @@ section {
     padding: 2.3rem 3.2rem;
     position: relative;
     z-index: 3;
+    opacity: 0;
+    transform: translateY(-14px);
+    transition:
+      opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+      transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 
     .nav-elem:first-child svg {
       max-width: 5.2rem;
@@ -116,6 +131,11 @@ section {
       letter-spacing: -0.03em;
       text-align: right;
       color: #ffffff;
+      opacity: 0;
+      transform: translateY(34px);
+      transition:
+        opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+        transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
     }
   }
 
@@ -128,6 +148,8 @@ section {
     bottom: 24vh;
     transform: rotate(45deg);
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.3s ease 0.5s;
   }
 
   .second-line {
@@ -139,6 +161,22 @@ section {
     right: 12vw;
     transform: rotate(-45deg);
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.3s ease 0.6s;
+  }
+}
+
+/* Smooth hero reveal triggered as the 3D loader fades out */
+main.is-revealed #section-1 {
+  nav,
+  .middle h1 {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .first-line,
+  .second-line {
+    opacity: 1;
   }
 }
 
