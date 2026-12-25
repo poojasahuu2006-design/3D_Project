@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import * as THREE from 'three'
 import './App.css'
 import Dog from './components/Dog'
+import Loader from './components/Loader'
 import SceneErrorBoundary from './components/SceneErrorBoundary'
 
 function App() {
@@ -10,6 +11,7 @@ function App() {
 
   return (
     <>
+      <Loader />
       <main>
         <div className="images">
           <img id='tomorrowland' src="/tommorowland.png" alt="" />

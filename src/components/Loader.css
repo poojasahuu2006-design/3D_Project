@@ -1,0 +1,126 @@
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 30% 28%,
+    #1f2642 0%,
+    #0e111b 52%,
+    #080a10 100%
+  );
+  color: #ffffff;
+  overflow: hidden;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.is-leaving {
+    opacity: 0;
+    transform: translateY(-3%);
+    pointer-events: none;
+  }
+
+  .loader-brand {
+    position: absolute;
+    top: 2.3rem;
+    left: 3.2rem;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .loader-diag {
+    position: absolute;
+    width: 34vw;
+    height: 1px;
+    left: -6vw;
+    bottom: 24vh;
+    background-color: rgba(229, 57, 53, 0.55);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  .loader-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .loader-canvas-wrap {
+    width: clamp(240px, 32vw, 380px);
+    height: clamp(240px, 32vw, 380px);
+    pointer-events: none;
+  }
+
+  .loader-counter {
+    margin-top: -0.4rem;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .loader-number {
+    font-size: clamp(3rem, 5.4vw, 4.6rem);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .loader-percent {
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    color: #e53935;
+  }
+
+  .loader-label {
+    margin-top: 0.9rem;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .loader-progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .loader-progress-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #5ec8d8 0%, #a78bfa 55%, #e53935 100%);
+    transform-origin: left;
+    transition: transform 0.12s linear;
+  }
+}
+
+@media (max-width: 700px) {
+  .loader-overlay {
+    .loader-brand {
+      top: 1.5rem;
+      left: 1.5rem;
+    }
+
+    .loader-diag {
+      width: 65vw;
+      left: -18vw;
+    }
+  }
+}
