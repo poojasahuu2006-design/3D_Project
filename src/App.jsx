@@ -23,7 +23,7 @@ function App() {
         <SceneErrorBoundary>
           <Canvas
             id='canvas-elem'
-            camera={{ position: [0.11, 0.05, 0.62], fov: 50 }}
+            camera={{ position: [0.11, 0.05, 0.72], fov: 50 }}
             gl={{
               toneMapping: THREE.ReinhardToneMapping,
               outputColorSpace: THREE.SRGBColorSpace,
