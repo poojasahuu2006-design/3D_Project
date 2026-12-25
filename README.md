@@ -29,7 +29,7 @@ npm run preview
 ## Credits & Licensing
 
 - **3D Model (`public/models/shoe.glb`):** *Materials Variants Shoe* — © 2021, Shopify, from the official [KhronosGroup/glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe) repository. Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Used here with attribution and modified dynamically at runtime via custom GLSL shaders.
-- **Editorial Backdrops (`public/images/`):** Original AI-generated abstract and architectural background imagery created specifically for this project.
+- **Editorial Backdrops (`public/images/`):** Original AI-generated architectural and coastal background imagery (`midnight.jpg`, `beach.jpg`, `street.jpg`) paired with procedural CSS gradients for the Hero and Prism modes.
 - **Typography:** Inter and Playfair Display via Google Fonts.
 - **Note on Git History:** If you cloned or forked this project from an earlier educational prototype before the footwear redesign, create a fresh git history before publishing publicly to GitHub so no older assets remain in commit history.
 

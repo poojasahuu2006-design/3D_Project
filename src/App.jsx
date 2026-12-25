@@ -2,7 +2,8 @@ import { Suspense, useCallback, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import * as THREE from 'three'
 import './App.css'
-import Shoe, { SHOE_EDITIONS } from './components/Shoe'
+import Shoe from './components/Shoe'
+import { SHOE_EDITIONS } from './constants/editions'
 import Loader from './components/Loader'
 import SceneErrorBoundary from './components/SceneErrorBoundary'
 
@@ -80,18 +81,15 @@ function App() {
 
       <main className={revealed ? 'is-revealed' : ''}>
         <div className="images" aria-hidden="true">
-          <img
-            className="hero-backdrop"
-            src="/images/hero-glow.jpg"
-            alt=""
-          />
+          <div className="hero-backdrop" />
+          <div className="backdrop-grain" />
           {SHOE_EDITIONS.map((edition) => (
             <div
               key={edition.id}
-              className={`edition-bg ${previewEdition === edition.id ? 'is-visible' : ''}`}
+              className={`edition-bg ${edition.id === 'prism' ? 'edition-bg-prism' : ''} ${previewEdition === edition.id ? 'is-visible' : ''}`}
               style={{ backgroundColor: edition.bgTint }}
             >
-              <img src={edition.image} alt="" />
+              {edition.image ? <img src={edition.image} alt="" /> : null}
             </div>
           ))}
         </div>

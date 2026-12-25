@@ -1,0 +1,48 @@
+export const SHOE_EDITIONS = [
+  {
+    id: 'midnight',
+    label: 'Midnight',
+    tag: '01 / KHR VARIANT',
+    swatch: '#2a4d6e',
+    edgeColor: '#5ec8d8',
+    variant: 'midnight',
+    iridescence: 0,
+    image: '/images/midnight.jpg',
+    bgTint: 'rgba(10, 18, 34, 0.35)',
+  },
+  {
+    id: 'beach',
+    label: 'Beach',
+    tag: '02 / KHR VARIANT',
+    swatch: '#c8a98a',
+    edgeColor: '#f0b880',
+    variant: 'beach',
+    iridescence: 0,
+    image: '/images/beach.jpg',
+    bgTint: 'rgba(28, 20, 16, 0.25)',
+  },
+  {
+    id: 'street',
+    label: 'Street',
+    tag: '03 / KHR VARIANT',
+    swatch: '#8f3034',
+    edgeColor: '#e53935',
+    variant: 'street',
+    iridescence: 0,
+    image: '/images/street.jpg',
+    bgTint: 'rgba(20, 12, 16, 0.32)',
+  },
+  {
+    id: 'prism',
+    label: 'Prism',
+    tag: '04 / GLSL SHADER',
+    swatch: 'linear-gradient(135deg, #5ec8d8 0%, #a78bfa 55%, #e53935 100%)',
+    edgeColor: '#a78bfa',
+    variant: 'midnight',
+    iridescence: 1,
+    image: null,
+    bgTint: 'rgba(18, 12, 32, 0.28)',
+  },
+]
+
+export const EDITION_MAP = Object.fromEntries(SHOE_EDITIONS.map((e) => [e.id, e]))
