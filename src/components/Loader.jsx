@@ -4,8 +4,12 @@ import { useProgress } from '@react-three/drei'
 import SceneErrorBoundary from './SceneErrorBoundary'
 import './Loader.css'
 
-// Rotating 3D rings and crystalline core for the preloader
-const LoaderSculpture = ({ progressRef }) => {
+// Smooth cubic easing for steady, unhurried progress motion
+const easeInOutCubic = (t) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+
+// Slowly rotating 3D rings and crystalline core for the preloader
+const LoaderSculpture = ({ progressRef, leavingRef }) => {
   const groupRef = useRef(null)
   const coreRef = useRef(null)
   const outerRingRef = useRef(null)
@@ -14,27 +18,33 @@ const LoaderSculpture = ({ progressRef }) => {
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime
     const ratio = progressRef.current / 100
+    const exitBoost = leavingRef.current ? 0.65 : 1
 
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * (0.45 + ratio * 0.65)
-      groupRef.current.position.y = Math.sin(t * 1.6) * 0.08
+      groupRef.current.rotation.y += delta * (0.28 + ratio * 0.22) * exitBoost
+      groupRef.current.position.y = Math.sin(t * 1.1) * 0.06
+      const targetScale = leavingRef.current ? 1.16 : 1
+      const s =
+        groupRef.current.scale.x +
+        (targetScale - groupRef.current.scale.x) * Math.min(1, delta * 2.2)
+      groupRef.current.scale.setScalar(s)
     }
 
     if (coreRef.current) {
-      coreRef.current.rotation.x += delta * 0.55
-      coreRef.current.rotation.z += delta * 0.35
-      const pulse = 0.92 + Math.sin(t * 2.4) * 0.06
+      coreRef.current.rotation.x += delta * 0.32
+      coreRef.current.rotation.z += delta * 0.18
+      const pulse = 0.94 + Math.sin(t * 1.5) * 0.05
       coreRef.current.scale.setScalar(pulse)
     }
 
     if (outerRingRef.current) {
-      outerRingRef.current.rotation.x = Math.PI / 3 + Math.sin(t * 0.7) * 0.25
-      outerRingRef.current.rotation.z += delta * 0.3
+      outerRingRef.current.rotation.x = Math.PI / 3 + Math.sin(t * 0.45) * 0.22
+      outerRingRef.current.rotation.z += delta * 0.18
     }
 
     if (innerRingRef.current) {
-      innerRingRef.current.rotation.y = Math.PI / 4 + Math.cos(t * 0.9) * 0.3
-      innerRingRef.current.rotation.x -= delta * 0.45
+      innerRingRef.current.rotation.y = Math.PI / 4 + Math.cos(t * 0.55) * 0.24
+      innerRingRef.current.rotation.x -= delta * 0.24
     }
   })
 
@@ -86,7 +96,7 @@ const LoaderSculpture = ({ progressRef }) => {
   )
 }
 
-const Loader = () => {
+const Loader = ({ onReveal }) => {
   const { active, progress, errors } = useProgress()
   const [displayProgress, setDisplayProgress] = useState(0)
   const [isLeaving, setIsLeaving] = useState(false)
@@ -97,6 +107,12 @@ const Loader = () => {
   const assetsDoneRef = useRef(false)
   const startedAtRef = useRef(0)
   const completedRef = useRef(false)
+  const leavingRef = useRef(false)
+  const onRevealRef = useRef(onReveal)
+
+  useEffect(() => {
+    onRevealRef.current = onReveal
+  }, [onReveal])
 
   useEffect(() => {
     targetRef.current = progress
@@ -115,7 +131,7 @@ const Loader = () => {
     }
   }, [isHidden])
 
-  // Smoothly interpolate percentage with a brief minimum display window
+  // Interpolate progress slowly, hold briefly at 100%, then crossfade into the hero
   useEffect(() => {
     startedAtRef.current = performance.now()
     let rafId = 0
@@ -124,33 +140,35 @@ const Loader = () => {
 
     const tick = (now) => {
       const elapsed = now - startedAtRef.current
-      const minDuration = 1400
-      const maxWait = 7000
-      const timeTarget = Math.min(100, (elapsed / minDuration) * 100)
+      const minDuration = 3600
+      const maxWait = 9000
+      const rawTime = Math.min(1, elapsed / minDuration)
+      const easedTime = easeInOutCubic(rawTime) * 100
 
-      // Release loader after timeout even if an external asset stalls
       if (elapsed >= maxWait) {
         assetsDoneRef.current = true
       }
 
-      // Cap progress below 99 until assets finish loading
       const desired = assetsDoneRef.current
-        ? timeTarget
-        : Math.min(95, Math.max(targetRef.current * 0.95, timeTarget * 0.85))
+        ? easedTime
+        : Math.min(92, Math.max(targetRef.current * 0.9, easedTime * 0.85))
 
       const next =
-        progressRef.current + (desired - progressRef.current) * 0.12
+        progressRef.current + (desired - progressRef.current) * 0.06
 
-      progressRef.current = next >= 99.4 && assetsDoneRef.current ? 100 : next
+      progressRef.current =
+        next >= 99.2 && rawTime >= 1 && assetsDoneRef.current ? 100 : next
       setDisplayProgress(Math.round(progressRef.current))
 
       if (progressRef.current >= 100 && assetsDoneRef.current) {
         if (!completedRef.current) {
           completedRef.current = true
           leaveTimer = window.setTimeout(() => {
+            leavingRef.current = true
             setIsLeaving(true)
-            hideTimer = window.setTimeout(() => setIsHidden(true), 700)
-          }, 220)
+            onRevealRef.current?.()
+            hideTimer = window.setTimeout(() => setIsHidden(true), 1350)
+          }, 550)
         }
         return
       }
@@ -198,7 +216,10 @@ const Loader = () => {
               <pointLight position={[3.5, 2.5, 4]} color="#7dd3fc" intensity={22} />
               <pointLight position={[-3.5, -2, 3]} color="#a78bfa" intensity={16} />
               <pointLight position={[0, -3, -2]} color="#e53935" intensity={12} />
-              <LoaderSculpture progressRef={progressRef} />
+              <LoaderSculpture
+                progressRef={progressRef}
+                leavingRef={leavingRef}
+              />
             </Canvas>
           </SceneErrorBoundary>
         </div>
